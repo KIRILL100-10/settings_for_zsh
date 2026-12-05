@@ -1,24 +1,30 @@
+# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
 if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
+# Prevent duplicate entries in PATH and LD_LIBRARY_PATH across reloads/switches
+typeset -U path PATH ld_library_path LD_LIBRARY_PATH
+
 export PATH="$HOME/bin:$HOME/.local/bin:/usr/local/bin:/usr/sbin:/sbin:/usr/local/sbin:$PATH"
 export ZSH="$HOME/.oh-my-zsh"
 
+# Hardware Acceleration & NVIDIA CUDA
 export LIBVA_DRIVER_NAME=nvidia
+export PATH="/usr/local/cuda-13.4/bin${PATH:+:${PATH}}"
+export LD_LIBRARY_PATH="/usr/local/cuda-13.4/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
 
-export PATH=/usr/local/cuda-13.4/bin${PATH:+:${PATH}}
-export LD_LIBRARY_PATH=/usr/local/cuda-13.4/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
-
+# Java & Build Tools
 export GRADLE_HOME="/opt/gradle/gradle-9.9.1"
 export JAVA_HOME="/usr/lib64/jvm/java-25-openjdk-25"
 export PATH="$JAVA_HOME/bin:$GRADLE_HOME/bin:$PATH"
 
+# Android SDK & .NET
 export ANDROID_HOME="$HOME/Android/Sdk"
 export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
-
 export DOTNET_CLI_TELEMETRY_OPTOUT=1
 
+# Oh My Zsh & Theme
 ZSH_THEME="powerlevel10k/powerlevel10k"
 plugins=(git zsh-syntax-highlighting zsh-autosuggestions)
 
@@ -26,31 +32,35 @@ source "$ZSH/oh-my-zsh.sh"
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
 
+# ==============================================================================
+# 📚 BUILT-IN CHEATSHEETS & DOCUMENTATION SYSTEM
+# ==============================================================================
+
 devhelp() {
     printf "\033[36m╔══════════════════════════════════════════════════════════════════╗\033[0m\n"
     printf "\033[36m║            💻 MULTI-LANGUAGE DEV & LINTERS CHEATSHEET            ║\033[0m\n"
     printf "\033[36m╚══════════════════════════════════════════════════════════════════╝\033[0m\n"
 
     printf "\n\033[33m[ 🚀 RUNNERS & SANDBOXES ]\033[0m\n"
-    printf "  \033[32m%-26s\033[0m %s\n" "runpy [file.py]"          "Run Python script (default: main.py / app.py)"
-    printf "  \033[32m%-26s\033[0m %s\n" "runc [file.c]"            "Compile via GCC (-O2), run & auto-clean binary"
-    printf "  \033[32m%-26s\033[0m %s\n" "runcpp [file.cpp]"        "Compile via G++ (C++20), run & auto-clean binary"
-    printf "  \033[32m%-26s\033[0m %s\n" "runcs [proj_name]"        "Run .NET project or scaffold new console app + Code"
-    printf "  \033[32m%-26s\033[0m %s\n" "runphp [file.php]"        "Run PHP script or start localhost:8000 (index.php)"
-    printf "  \033[32m%-26s\033[0m %s\n" "runnode [file.js]"        "Run JS file, npm dev/start, or server.js/app.js"
-    printf "  \033[32m%-26s\033[0m %s\n" "runlua [file.lua]"        "Run Lua script (default: main.lua)"
-    printf "  \033[32m%-26s\033[0m %s\n" "runsql [file.sql] [db]"   "Execute SQL in PostgreSQL (default: schema/query)"
-    printf "  \033[32m%-26s\033[0m %s\n" "runsh [script.sh]"        "Auto chmod +x and run shell script"
+    printf "  \033[32m%-28s\033[0m %s\n" "runpy [file.py] [args]"      "Run Python script (def: main.py / app.py)"
+    printf "  \033[32m%-28s\033[0m %s\n" "runc [file] [native] [args]" "GCC (-O2 portable or -O3 native) & clean"
+    printf "  \033[32m%-28s\033[0m %s\n" "runcpp [file] [native] [args]" "G++ C++20 (-O2 or -O3 native) & clean"
+    printf "  \033[32m%-28s\033[0m %s\n" "runcs [proj] [-- args]"      "Run .NET project or scaffold console + Code"
+    printf "  \033[32m%-28s\033[0m %s\n" "runphp [file.php]"           "Run PHP script or start localhost:8000"
+    printf "  \033[32m%-28s\033[0m %s\n" "runnode [file.js]"           "Run JS file, npm dev/start, or server/app.js"
+    printf "  \033[32m%-28s\033[0m %s\n" "runlua [file.lua] [args]"    "Run Lua script (default: main.lua)"
+    printf "  \033[32m%-28s\033[0m %s\n" "runsql [file.sql] [db]"      "Execute SQL in PostgreSQL (def: schema/query)"
+    printf "  \033[32m%-28s\033[0m %s\n" "runsh [script.sh] [args]"    "Auto chmod +x and run shell script"
 
     printf "\n\033[33m[ 🐍 PYTHON & NODE ENVIRONMENTS ]\033[0m\n"
-    printf "  \033[32m%-26s\033[0m %s\n" "venv / va"                "Create & activate .venv / activate existing .venv"
-    printf "  \033[32m%-26s\033[0m %s\n" "up-venv"                  "Upgrade all outdated pip packages in active/.venv"
-    printf "  \033[32m%-26s\033[0m %s\n" "up-node [package.json]"   "Update all local npm dependencies"
+    printf "  \033[32m%-28s\033[0m %s\n" "venv / va"                   "Create & activate .venv / activate existing"
+    printf "  \033[32m%-28s\033[0m %s\n" "up-venv"                     "Upgrade all outdated pip packages in venv"
+    printf "  \033[32m%-28s\033[0m %s\n" "up-node [package.json]"      "Update all local npm dependencies"
 
     printf "\n\033[33m[ 🔍 STATIC ANALYSIS & LINTERS ]\033[0m\n"
-    printf "  \033[32m%-26s\033[0m %s\n" "checkdocker [Dockerfile]" "Lint Dockerfile via Hadolint"
-    printf "  \033[32m%-26s\033[0m %s\n" "checkcpp [path]"          "Deep C/C++ static analysis via Cppcheck"
-    printf "  \033[32m%-26s\033[0m %s\n" "checkshell [script.sh]"   "Lint Bash/Shell script via ShellCheck"
+    printf "  \033[32m%-28s\033[0m %s\n" "checkdocker [Dockerfile]"    "Lint Dockerfile via Hadolint"
+    printf "  \033[32m%-28s\033[0m %s\n" "checkcpp [path]"             "Deep C/C++ static analysis via Cppcheck"
+    printf "  \033[32m%-28s\033[0m %s\n" "checkshell [script.sh]"      "Lint Bash/Shell script via ShellCheck"
     printf "\n"
 }
 
@@ -60,23 +70,23 @@ javahelp() {
     printf "\033[36m╚══════════════════════════════════════════════════════════════════╝\033[0m\n"
 
     printf "\n\033[33m[ 🔧 ENVIRONMENT & VERSIONS ]\033[0m\n"
-    printf "  \033[32m%-26s\033[0m %s\n" "javainfo"                 "Show active Java, Gradle & all installed JVMs"
-    printf "  \033[32m%-26s\033[0m %s\n" "usejava <8|17|21|25>"     "Switch active JVM in current terminal session"
+    printf "  \033[32m%-28s\033[0m %s\n" "javainfo"                    "Show active Java, Gradle & all installed JVMs"
+    printf "  \033[32m%-28s\033[0m %s\n" "usejava <8|17|21|25>"        "Switch active JVM in current terminal session"
 
     printf "\n\033[33m[ 🚀 EXECUTION & FRAMEWORKS ]\033[0m\n"
-    printf "  \033[32m%-26s\033[0m %s\n" "runjava [File.java]"      "Compile, run & clean .class (default: Main.java)"
-    printf "  \033[32m%-26s\033[0m %s\n" "runjar [app.jar] [args]"  "Run executable JAR (auto-detects single .jar)"
-    printf "  \033[32m%-26s\033[0m %s\n" "runjavafx"                "Launch JavaFX via Maven or Gradle wrapper"
-    printf "  \033[32m%-26s\033[0m %s\n" "runspring"                "Launch Spring Boot via Maven or Gradle wrapper"
+    printf "  \033[32m%-28s\033[0m %s\n" "runjava [File.java] [args]"  "Compile, run & clean .class (def: Main.java)"
+    printf "  \033[32m%-28s\033[0m %s\n" "runjar [app.jar] [args]"     "Run executable JAR (auto-detects single .jar)"
+    printf "  \033[32m%-28s\033[0m %s\n" "runjavafx"                   "Launch JavaFX via Maven or Gradle wrapper"
+    printf "  \033[32m%-28s\033[0m %s\n" "runspring"                   "Launch Spring Boot via Maven or Gradle wrapper"
 
     printf "\n\033[33m[ 📦 PACKAGING & ARCHIVES ]\033[0m\n"
-    printf "  \033[32m%-26s\033[0m %s\n" "buildjar [Main] [out.jar]" "Compile all .java into executable JAR"
-    printf "  \033[32m%-26s\033[0m %s\n" "extract <archive>"         "Unpack .jar, .war, .zip, .tar.*, .7z, .rar"
+    printf "  \033[32m%-28s\033[0m %s\n" "buildjar [Main] [out.jar]"   "Compile all .java into executable JAR"
+    printf "  \033[32m%-28s\033[0m %s\n" "extract <archive>"           "Unpack .jar, .war, .zip, .tar.*, .7z, .rar"
 
     printf "\n\033[33m[ 🔍 REVERSE ENGINEERING & ANALYSIS ]\033[0m\n"
-    printf "  \033[32m%-26s\033[0m %s\n" "decompilejava [target]"    "Decompile .class/.jar via Vineflower + VS Code"
-    printf "  \033[32m%-26s\033[0m %s\n" "bytecode [File.class]"     "Inspect JVM bytecode via javap (add 'save' for txt)"
-    printf "  \033[32m%-26s\033[0m %s\n" "findjavaclass <Name>"     "Search for class inside all local .jar files"
+    printf "  \033[32m%-28s\033[0m %s\n" "decompilejava [target]"      "Decompile .class/.jar via Vineflower + VS Code"
+    printf "  \033[32m%-28s\033[0m %s\n" "bytecode [File.class]"       "Inspect JVM bytecode via javap ('save' for txt)"
+    printf "  \033[32m%-28s\033[0m %s\n" "findjavaclass <Name>"        "Search for class inside all local .jar files"
 
     printf "\n\033[34m[ 💡 TIP ] Run '<cmd> --help' on any function for flags & examples! 😎\033[0m\n\n"
 }
@@ -87,19 +97,19 @@ mediahelp() {
     printf "\033[36m╚══════════════════════════════════════════════════════════════════╝\033[0m\n"
 
     printf "\n\033[33m[ ⬇️ DOWNLOAD & STUDIO ]\033[0m\n"
-    printf "  \033[32m%-26s\033[0m %s\n" "yt <best|1080|mp3> <url>" "Download video/audio via yt-dlp to current dir"
-    printf "  \033[32m%-26s\033[0m %s\n" "davinci"                  "Launch DaVinci Resolve on NVIDIA GPU (prime-run)"
-    printf "  \033[32m%-26s\033[0m %s\n" "checkmedia <file>"        "Inspect video/audio codecs & metadata (mediainfo)"
+    printf "  \033[32m%-28s\033[0m %s\n" "yt <best|1080|mp3> <url>"    "Download video/audio via yt-dlp to current dir"
+    printf "  \033[32m%-28s\033[0m %s\n" "davinci"                     "Launch DaVinci Resolve on NVIDIA GPU (prime-run)"
+    printf "  \033[32m%-28s\033[0m %s\n" "checkmedia <file>"           "Inspect video/audio codecs & metadata (mediainfo)"
 
     printf "\n\033[33m[ 🎞️ FFMPEG TRANSCODING (CUDA / NVENC) ]\033[0m\n"
-    printf "  \033[32m%-26s\033[0m %s\n" "tomov <file> [lb|sq|hq]"  "Transcode to DNxHR .mov + PCM 24-bit (def: sq)"
-    printf "  \033[32m%-26s\033[0m %s\n" "tomp4 <file> [cq]"        "Compress to H.264 MP4 via RTX NVENC + 320k AAC"
-    printf "  \033[32m%-26s\033[0m %s\n" "extsound <file>"          "Extract audio track to studio WAV 24-bit 48kHz"
-    printf "  \033[32m%-26s\033[0m %s\n" "towav <file>"             "Convert audio to studio WAV 24-bit PCM 48kHz"
+    printf "  \033[32m%-28s\033[0m %s\n" "tomov <file> [lb|sq|hq]"     "Transcode to DNxHR .mov + PCM 24-bit (def: sq)"
+    printf "  \033[32m%-28s\033[0m %s\n" "tomp4 <file> [cq]"           "Compress to H.264 MP4 via RTX NVENC + 320k AAC"
+    printf "  \033[32m%-28s\033[0m %s\n" "extsound <file>"             "Extract audio track to studio WAV 24-bit 48kHz"
+    printf "  \033[32m%-28s\033[0m %s\n" "towav <file>"                "Convert audio to studio WAV 24-bit PCM 48kHz"
 
     printf "\n\033[33m[ 🧠 NEURAL NETWORKS (NVIDIA CUDA) ]\033[0m\n"
-    printf "  \033[32m%-26s\033[0m %s\n" "splitaudio <file>"        "Separate stems via Demucs AI on CUDA"
-    printf "  \033[32m%-26s\033[0m %s\n" "createsub <file>"         "Transcribe / generate subs via Faster Whisper"
+    printf "  \033[32m%-28s\033[0m %s\n" "splitaudio <file>"           "Separate stems via Demucs AI on CUDA"
+    printf "  \033[32m%-28s\033[0m %s\n" "createsub <file>"            "Transcribe / generate subs via Faster Whisper"
     printf "\n"
 }
 
@@ -109,19 +119,19 @@ opshelp() {
     printf "\033[36m╚══════════════════════════════════════════════════════════════════╝\033[0m\n"
 
     printf "\n\033[33m[ 🐳 DOCKER INFRASTRUCTURE ]\033[0m\n"
-    printf "  \033[32m%-26s\033[0m %s\n" "dps / dimages"            "List containers (formatted) / list local images"
-    printf "  \033[32m%-26s\033[0m %s\n" "dclean"                   "Hard purge all unused containers, images & volumes"
-    printf "  \033[32m%-26s\033[0m %s\n" "workwithdocker"           "Launch Lazydocker TUI manager"
+    printf "  \033[32m%-28s\033[0m %s\n" "dps / dimages"               "List containers (formatted) / list local images"
+    printf "  \033[32m%-28s\033[0m %s\n" "dclean"                      "Hard purge all unused containers, images & volumes"
+    printf "  \033[32m%-28s\033[0m %s\n" "workwithdocker"              "Launch Lazydocker TUI manager"
 
     printf "\n\033[33m[ 🌐 WEB SERVER, PORTS & NETWORK ]\033[0m\n"
-    printf "  \033[32m%-26s\033[0m %s\n" "apache <start|stop|...>"  "Control Apache2 + PHP-FPM systemd services"
-    printf "  \033[32m%-26s\033[0m %s\n" "killport [port]"          "Force kill process occupying port (default: 8080)"
-    printf "  \033[32m%-26s\033[0m %s\n" "checkports"               "Inspect active network ports (snitch)"
-    printf "  \033[32m%-26s\033[0m %s\n" "netmonitoring"            "Real-time network traffic monitor (netwatch)"
-    printf "  \033[32m%-26s\033[0m %s\n" "checknet"                 "Run internet bandwidth speedtest"
+    printf "  \033[32m%-28s\033[0m %s\n" "apache <start|stop|...>"     "Control Apache2 + PHP-FPM systemd services"
+    printf "  \033[32m%-28s\033[0m %s\n" "killport [port]"             "Force kill process occupying port (default: 8080)"
+    printf "  \033[32m%-28s\033[0m %s\n" "checkports"                  "Inspect active network ports (snitch)"
+    printf "  \033[32m%-28s\033[0m %s\n" "netmonitoring"               "Real-time network traffic monitor (netwatch)"
+    printf "  \033[32m%-28s\033[0m %s\n" "checknet"                    "Run internet bandwidth speedtest"
 
     printf "\n\033[33m[ 📜 LOGS ]\033[0m\n"
-    printf "  \033[32m%-26s\033[0m %s\n" "workwithlogs [target]"    "Navigate system or file logs interactively (lnav)"
+    printf "  \033[32m%-28s\033[0m %s\n" "workwithlogs [target]"       "Navigate system or file logs interactively (lnav)"
     printf "\n"
 }
 
@@ -131,19 +141,21 @@ syshelp() {
     printf "\033[36m╚══════════════════════════════════════════════════════════════════╝\033[0m\n"
 
     printf "\n\033[33m[ 📦 ZYPPER PACKAGE MANAGER ]\033[0m\n"
-    printf "  \033[32m%-26s\033[0m %s\n" "zin <pkg...>"             "Install packages via sudo zypper install"
-    printf "  \033[32m%-26s\033[0m %s\n" "zin-nogpg <pkg|rpm>"      "Install package/RPM ignoring GPG checks"
-    printf "  \033[32m%-26s\033[0m %s\n" "zrm <pkg...>"             "Remove packages + unneeded dependencies (-u)"
+    printf "  \033[32m%-28s\033[0m %s\n" "zin <pkg...>"                "Install packages via sudo zypper install"
+    printf "  \033[32m%-28s\033[0m %s\n" "zin-nogpg <pkg|rpm>"         "Install package/RPM ignoring GPG checks"
+    printf "  \033[32m%-28s\033[0m %s\n" "zrm <pkg...>"                "Remove packages + unneeded dependencies (-u)"
+    printf "  \033[32m%-28s\033[0m %s\n" "zfind <query>"               "Search packages in openSUSE & Packman repos"
+    printf "  \033[32m%-28s\033[0m %s\n" "zinfo <pkg>"                 "Show detailed package info, version & repo"
 
     printf "\n\033[33m[ 🔄 UPDATES & MAINTENANCE ]\033[0m\n"
-    printf "  \033[32m%-26s\033[0m %s\n" "update-all"               "Upgrade Zypper, Pipx, Flatpak & check reboot status"
-    printf "  \033[32m%-26s\033[0m %s\n" "cleanpip"                 "Purge pip cache & report freed disk space"
-    printf "  \033[32m%-26s\033[0m %s\n" "changeconfzsh"            "Run Powerlevel10k configuration wizard"
+    printf "  \033[32m%-28s\033[0m %s\n" "update-all"                  "Upgrade Zypper, OPI codecs, Pipx, Flatpak & reboot"
+    printf "  \033[32m%-28s\033[0m %s\n" "clearpip"                    "Purge pip cache & report freed disk space"
+    printf "  \033[32m%-28s\033[0m %s\n" "changeconfzsh"               "Run Powerlevel10k configuration wizard"
 
     printf "\n\033[33m[ 💻 HARDWARE, SESSION & POWER ]\033[0m\n"
-    printf "  \033[32m%-26s\033[0m %s\n" "myosinfo"                 "Display system & hardware summary (fastfetch)"
-    printf "  \033[32m%-26s\033[0m %s\n" "checksession"             "Show active display protocol (Wayland / X11)"
-    printf "  \033[32m%-26s\033[0m %s\n" "rebootlaptop / offlaptop" "Reboot or power off laptop via systemctl"
+    printf "  \033[32m%-28s\033[0m %s\n" "myosinfo"                    "Display system & hardware summary (fastfetch)"
+    printf "  \033[32m%-28s\033[0m %s\n" "checksession"                "Show active display protocol (Wayland / X11)"
+    printf "  \033[32m%-28s\033[0m %s\n" "rebootlaptop / offlaptop"    "Reboot or power off laptop via systemctl"
     printf "\n"
 }
 
@@ -153,19 +165,19 @@ toolshelp() {
     printf "\033[36m╚══════════════════════════════════════════════════════════════════╝\033[0m\n"
 
     printf "\n\033[33m[ 🖥️ TUI & CLI CLIENTS ]\033[0m\n"
-    printf "  \033[32m%-26s\033[0m %s\n" "workwithfiles"            "Terminal file manager (yazi)"
-    printf "  \033[32m%-26s\033[0m %s\n" "workwithgit"              "Interactive Git TUI client (lazygit)"
-    printf "  \033[32m%-26s\033[0m %s\n" "api <method> <url>"       "Fast terminal HTTP/API client (xh)"
-    printf "  \033[32m%-26s\033[0m %s\n" "workwithsql"              "Terminal SQL database TUI (sqlit)"
-    printf "  \033[32m%-26s\033[0m %s\n" "workwithmd [file.md]"     "Render Markdown in terminal via glow (default: README)"
-    printf "  \033[32m%-26s\033[0m %s\n" "readdocs <cmd|update>"    "Quick command examples via tldr (fallback to man)"
+    printf "  \033[32m%-28s\033[0m %s\n" "workwithfiles"               "Terminal file manager (yazi)"
+    printf "  \033[32m%-28s\033[0m %s\n" "workwithgit"                 "Interactive Git TUI client (lazygit)"
+    printf "  \033[32m%-28s\033[0m %s\n" "api <method> <url>"          "Fast terminal HTTP/API client (xh)"
+    printf "  \033[32m%-28s\033[0m %s\n" "workwithsql"                 "Terminal SQL database TUI (sqlit)"
+    printf "  \033[32m%-28s\033[0m %s\n" "workwithmd [file.md]"        "Render Markdown in terminal via glow (def: README)"
+    printf "  \033[32m%-28s\033[0m %s\n" "readdocs <cmd|update>"       "Quick command examples via tldr (fallback to man)"
 
     printf "\n\033[33m[ 📁 FILES, ARCHIVES & SECURITY ]\033[0m\n"
-    printf "  \033[32m%-26s\033[0m %s\n" "ls / ll / lt"             "Modern eza listing / detailed + git / 2-level tree"
-    printf "  \033[32m%-26s\033[0m %s\n" "cat <file>"               "Syntax-highlighted file viewer (bat)"
-    printf "  \033[32m%-26s\033[0m %s\n" "extract <archive>"        "Universal unpacker (.zip/.jar/.tar.*/.7z/.rar/.zst)"
-    printf "  \033[32m%-26s\033[0m %s\n" "genpass [length]"         "Generate strong password & copy to clipboard (def: 20)"
-    printf "  \033[32m%-26s\033[0m %s\n" "gitprinfo"                "Show Git repository stats & languages (onefetch)"
+    printf "  \033[32m%-28s\033[0m %s\n" "ls / ll / lt"                "Modern eza listing / detailed + git / 2-level tree"
+    printf "  \033[32m%-28s\033[0m %s\n" "cat <file>"                  "Syntax-highlighted file viewer (bat)"
+    printf "  \033[32m%-28s\033[0m %s\n" "extract <archive>"           "Universal unpacker (.zip/.jar/.tar.*/.7z/.rar/.zst)"
+    printf "  \033[32m%-28s\033[0m %s\n" "genpass [length]"            "Generate strong password & copy to clipboard (def: 20)"
+    printf "  \033[32m%-28s\033[0m %s\n" "gitprinfo"                   "Show Git repository stats & languages (onefetch)"
     printf "\n"
 }
 
@@ -184,7 +196,7 @@ myhelp() {
             printf "  \033[32mmyhelp dev\033[0m    — Python, C/C++, C#, PHP, Node, Lua, SQL, Shell & Linters\n"
             printf "  \033[32mmyhelp media\033[0m  — yt-dlp, FFmpeg, DaVinci Resolve, Demucs & Whisper\n"
             printf "  \033[32mmyhelp ops\033[0m    — Docker, Apache2, Ports, Network & lnav Logs\n"
-            printf "  \033[32mmyhelp sys\033[0m    — openSUSE updates, ZSH config, Fastfetch & Power\n"
+            printf "  \033[32mmyhelp sys\033[0m    — openSUSE updates, OPI codecs, ZSH config, Fastfetch & Power\n"
             printf "  \033[32mmyhelp tools\033[0m  — Yazi, Lazygit, API (xh), Sqlit, Glow, Extract & Passwords\n"
             ;;
         "")
@@ -203,6 +215,10 @@ myhelp() {
             ;;
     esac
 }
+
+# ==============================================================================
+# 📦 OPENSUSE ZYPPER PACKAGE MANAGEMENT
+# ==============================================================================
 
 zin() {
     if [[ $# -eq 0 || "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
@@ -236,6 +252,96 @@ zrm() {
     printf "\033[31m[ 🗑️ ZYPPER ] Removing package(s) with unneeded dependencies (-u): %s...\033[0m\n" "$*"
     sudo zypper remove -u "$@"
 }
+
+zfind() {
+    if [[ $# -eq 0 || "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
+        printf "\033[34m[ 🔎 ZFIND USAGE ]\033[0m\n"
+        printf "  \033[32mzfind <query...>\033[0m — Search packages across openSUSE & Packman repositories\n"
+        printf "\033[33m[ 💡 EXAMPLE ] zfind gstreamer\033[0m\n"
+        return 0
+    fi
+    printf "\033[34m[ 🔎 ZYPPER ] Searching repositories for: %s...\033[0m\n" "$*"
+    zypper search "$@"
+}
+
+zinfo() {
+    if [[ $# -eq 0 || "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
+        printf "\033[34m[ ℹ️ ZINFO USAGE ]\033[0m\n"
+        printf "  \033[32mzinfo <package...>\033[0m — Show detailed package info, version, vendor & repository\n"
+        printf "\033[33m[ 💡 EXAMPLE ] zinfo tlrc\033[0m\n"
+        return 0
+    fi
+    printf "\033[34m[ ℹ️ ZYPPER ] Fetching package details for: %s...\033[0m\n" "$*"
+    zypper info "$@"
+}
+
+update-all() {
+    if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
+        printf "\033[34m[ 🔄 UPDATE-ALL USAGE ]\033[0m\n"
+        printf "  \033[32mupdate-all\033[0m — Sync & upgrade openSUSE Zypper, OPI codecs, Pipx, Flatpak & check reboot status\n"
+        return 0
+    fi
+
+    printf "\033[34m=== 1. Upgrading openSUSE Leap Repos & Core System ===\033[0m\n"
+    sudo zypper ref && sudo zypper up
+
+    printf "\033[34m=== 2. Syncing Multimedia Codecs via OPI (Packman) ===\033[0m\n"
+    if command -v opi &>/dev/null; then
+        opi codecs
+    else
+        printf "\033[33m[ 💡 INFO ] 'opi' not installed, skipping Packman codecs check.\033[0m\n"
+    fi
+
+    printf "\033[34m=== 3. Upgrading Isolated Pipx Applications ===\033[0m\n"
+    if command -v pipx &>/dev/null; then
+        pipx upgrade-all
+    else
+        printf "\033[33m[ 💡 INFO ] 'pipx' not installed, skipping Python CLI tools.\033[0m\n"
+    fi
+
+    printf "\033[34m=== 4. Upgrading Isolated Flatpak Applications ===\033[0m\n"
+    if command -v flatpak &>/dev/null; then
+        flatpak update
+    fi
+
+    printf "\033[34m=== 5. Checking Reboot Requirement ===\033[0m\n"
+    sudo zypper needs-rebooting
+    local reboot_status=$?
+
+    if [[ $reboot_status -eq 102 ]]; then
+        printf "\033[33m[ ⚠️  REBOOT ] Core libraries or kernel updated — reboot recommended!\033[0m\n"
+    elif [[ $reboot_status -eq 0 ]]; then
+        printf "\033[32m[ ✅ OK ] No reboot required.\033[0m\n"
+    fi
+
+    printf "\033[32mopenSUSE system synchronization completed successfully! 🚀🔥\033[0m\n"
+}
+
+clearpip() {
+    if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
+        printf "\033[34m[ 🧹 CLEARPIP USAGE ]\033[0m\n"
+        printf "  \033[32mclearpip\033[0m — Purge downloaded pip wheels & HTTP cache and report freed disk space\n"
+        return 0
+    fi
+
+    if ! command -v pip &>/dev/null; then
+        printf "\033[33m[ ⚠️ MISSING ] 'pip' not found in current environment!\033[0m\n"
+        return 1
+    fi
+
+    local cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}/pip"
+    local before_size="0B"
+    [[ -d "$cache_dir" ]] && before_size=$(du -sh "$cache_dir" 2>/dev/null | awk '{print $1}')
+
+    printf "\033[34m[ 🧹 PIP CACHE ] Purging downloaded wheels & HTTP cache (size: %s)...\033[0m\n" "$before_size"
+    pip cache purge 2>/dev/null
+    rm -rf "${cache_dir:?}"/* 2>/dev/null
+    printf "\033[32m[ ✅ DONE ] Pip cache purged (%s freed)!\033[0m\n" "$before_size"
+}
+
+# ==============================================================================
+# 🎬 MEDIA, FFMPEG (CUDA / NVENC) & AI STUDIO
+# ==============================================================================
 
 yt() {
     if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
@@ -299,19 +405,22 @@ tomov() {
     esac
 
     local start_time=$(date +%s)
-    printf "\033[34m[ 🚀 PROCESS ] Transcoding '$1' to DNxHR (%s) + PCM 24-bit 48kHz (CUDA decode)...\033[0m\n" "$profile"
+    printf "\033[34m[ 🚀 PROCESS ] Transcoding '%s' to DNxHR (%s) + PCM 24-bit 48kHz (CUDA decode)...\033[0m\n" "$1" "$profile"
 
-    ffmpeg -hwaccel cuda -i "$1" -c:v dnxhd -profile:v "$profile" -pix_fmt yuv422p -c:a pcm_s24le -ar 48000 "${1%.*}.mov"
-
-    local end_time=$(date +%s)
-    printf "\033[32m[ 🎉 DONE ] Successfully encoded in %s seconds!\033[0m\n" "$((end_time - start_time))"
+    if ffmpeg -hwaccel cuda -i "$1" -c:v dnxhd -profile:v "$profile" -pix_fmt yuv422p -c:a pcm_s24le -ar 48000 "${1%.*}.mov"; then
+        local end_time=$(date +%s)
+        printf "\033[32m[ 🎉 DONE ] Successfully encoded in %s seconds!\033[0m\n" "$((end_time - start_time))"
+    else
+        printf "\033[31m[ ❌ FAILED ] FFmpeg transcoding crashed! Check input file or CUDA drivers.\033[0m\n"
+        return 1
+    fi
 }
 
 tomp4() {
     if [[ -z "$1" || "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
         printf "\033[34m[ 🎬 TOMP4 USAGE ]\033[0m\n"
         printf "  \033[32mtomp4 <file> [cq]\033[0m — Fast GPU H.264 MP4 via RTX NVENC + 320k AAC Audio (default CQ: 21)\n"
-        printf "\033[33m[ 💡 EXAMPLE ] tomp4 master.mov 20\033[0m\n"
+        printf "  \033[33m[ 💡 EXAMPLE ] tomp4 master.mov 20\033[0m\n"
         return 0
     fi
     if [[ ! -f "$1" ]]; then
@@ -321,12 +430,15 @@ tomp4() {
 
     local cq="${2:-21}"
     local start_time=$(date +%s)
-    printf "\033[34m[ 🚀 NVENC ] Compressing '$1' to H.264 MP4 on RTX 3050 (CQ %s, 320k AAC)...\033[0m\n" "$cq"
+    printf "\033[34m[ 🚀 NVENC ] Compressing '%s' to H.264 MP4 on RTX 3050 (CQ %s, 320k AAC)...\033[0m\n" "$1" "$cq"
 
-    ffmpeg -hwaccel cuda -i "$1" -c:v h264_nvenc -preset p5 -cq "$cq" -pix_fmt yuv420p -c:a aac -b:a 320k "${1%.*}.mp4"
-
-    local end_time=$(date +%s)
-    printf "\033[32m[ 🎉 DONE ] GPU compression completed in %s seconds!\033[0m\n" "$((end_time - start_time))"
+    if ffmpeg -hwaccel cuda -i "$1" -c:v h264_nvenc -preset p5 -cq "$cq" -pix_fmt yuv420p -c:a aac -b:a 320k "${1%.*}.mp4"; then
+        local end_time=$(date +%s)
+        printf "\033[32m[ 🎉 DONE ] GPU compression completed in %s seconds!\033[0m\n" "$((end_time - start_time))"
+    else
+        printf "\033[31m[ ❌ FAILED ] NVENC encoding crashed! Check input file or GPU state.\033[0m\n"
+        return 1
+    fi
 }
 
 extsound() {
@@ -337,12 +449,16 @@ extsound() {
         return 0
     fi
     if [[ ! -f "$1" ]]; then
-        printf "\033[31m[ ❌ ERROR ] File '$1' not found!\033[0m\n"
+        printf "\033[31m[ ❌ ERROR ] File '%s' not found!\033[0m\n" "$1"
         return 1
     fi
     printf "\033[34m[ 🚀 PROCESS ] Extracting lossless audio to WAV 24-bit 48kHz...\033[0m\n"
-    ffmpeg -i "$1" -vn -c:a pcm_s24le -ar 48000 "${1%.*}.wav"
-    printf "\033[32m[ 🎉 DONE ] Studio 24-bit WAV audio track saved!\033[0m\n"
+    if ffmpeg -i "$1" -vn -c:a pcm_s24le -ar 48000 "${1%.*}.wav"; then
+        printf "\033[32m[ 🎉 DONE ] Studio 24-bit WAV audio track saved!\033[0m\n"
+    else
+        printf "\033[31m[ ❌ FAILED ] Audio extraction failed!\033[0m\n"
+        return 1
+    fi
 }
 
 towav() {
@@ -353,70 +469,16 @@ towav() {
         return 0
     fi
     if [[ ! -f "$1" ]]; then
-        printf "\033[31m[ ❌ ERROR ] File '$1' not found!\033[0m\n"
+        printf "\033[31m[ ❌ ERROR ] File '%s' not found!\033[0m\n" "$1"
         return 1
     fi
     printf "\033[34m[ 🚀 PROCESS ] Converting audio to studio WAV 24-bit PCM 48kHz...\033[0m\n"
-    ffmpeg -i "$1" -ar 48000 -c:a pcm_s24le "${1%.*}.wav"
-    printf "\033[32m[ 🎉 DONE ] Studio 24-bit WAV saved successfully!\033[0m\n"
-}
-
-splitaudio() {
-    if [[ -z "$1" || "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
-        printf "\033[34m[ 🧠 SPLITAUDIO USAGE ]\033[0m\n"
-        printf "  \033[32msplitaudio <audio_file>\033[0m — Separate vocals & instruments via Demucs AI on NVIDIA CUDA\n"
-        printf "\033[33m[ 💡 EXAMPLE ] splitaudio song.wav\033[0m\n"
-        return 0
-    fi
-    if [[ ! -f "$1" ]]; then
-        printf "\033[31m[ ❌ ERROR ] Target file '$1' not found in this directory! 🛑\033[0m\n"
+    if ffmpeg -i "$1" -ar 48000 -c:a pcm_s24le "${1%.*}.wav"; then
+        printf "\033[32m[ 🎉 DONE ] Studio 24-bit WAV saved successfully!\033[0m\n"
+    else
+        printf "\033[31m[ ❌ FAILED ] Audio conversion failed!\033[0m\n"
         return 1
     fi
-
-    local TARGET_FILE=$(realpath "$1")
-    local CURRENT_DIR="$PWD"
-    local DEMUCS_DIR="$HOME/Demucs_AI"
-
-    printf "\033[34m[ 🧠 AI PROCESS ] Running Demucs neural network on CUDA (NVIDIA GPU)...\033[0m\n"
-
-    pushd "$DEMUCS_DIR" &>/dev/null
-    source .venv/bin/activate
-    demucs -d cuda -o "$CURRENT_DIR" "$TARGET_FILE"
-    deactivate
-    popd &>/dev/null
-}
-
-createsub() {
-    if [[ -z "$1" || "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
-        printf "\033[34m[ 🎙️ CREATESUB USAGE ]\033[0m\n"
-        printf "  \033[32mcreatesub <media_file>\033[0m — Transcribe speech / generate subtitles via Faster Whisper on CUDA\n"
-        printf "\033[33m[ 💡 EXAMPLE ] createsub interview.wav\033[0m\n"
-        return 0
-    fi
-    if [[ ! -f "$1" ]]; then
-        printf "\033[31m[ ❌ ERROR ] Target file '$1' not found in this directory! 🛑\033[0m\n"
-        return 1
-    fi
-
-    local TARGET_FILE=$(realpath "$1")
-    local WHISPER_DIR="$HOME/Whisper_AI"
-    local OLD_LD_PATH="$LD_LIBRARY_PATH"
-
-    printf "\033[34m[ 🚀 INITIALIZING ] Activating Faster Whisper Turbo context...\033[0m\n"
-
-    pushd "$WHISPER_DIR" &>/dev/null
-    source .venv/bin/activate
-
-    local SITE_PACKAGES=$(python3 -c "import site; print(site.getsitepackages()[0])")
-    export LD_LIBRARY_PATH="$SITE_PACKAGES/nvidia/cublas/lib:$SITE_PACKAGES/nvidia/cudnn/lib:$LD_LIBRARY_PATH"
-
-    python3 transcribe.py "$TARGET_FILE"
-
-    deactivate
-    export LD_LIBRARY_PATH="$OLD_LD_PATH"
-    popd &>/dev/null
-
-    printf "\033[32m[ ✅ SUCCESS ] Terminal context restored to host openSUSE Leap.\033[0m\n"
 }
 
 checkmedia() {
@@ -427,138 +489,91 @@ checkmedia() {
         return 0
     fi
     if [[ -f "$1" ]]; then
-        printf "\033[34m[ 🔍 ANALYZING ] Fetching technical metadata for '$1'... 🎥📊\033[0m\n"
+        printf "\033[34m[ 🔍 ANALYZING ] Fetching technical metadata for '%s'... 🎥📊\033[0m\n" "$1"
         mediainfo "$1"
     else
-        printf "\033[31m[ ❌ ERROR ] Media file '$1' not found!\033[0m\n"
+        printf "\033[31m[ ❌ ERROR ] Media file '%s' not found!\033[0m\n" "$1"
         return 1
     fi
 }
 
-checkdocker() {
-    if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
-        printf "\033[34m[ 🐳 CHECKDOCKER USAGE ]\033[0m\n"
-        printf "  \033[32mcheckdocker [Dockerfile]\033[0m — Lint Dockerfile best practices via Hadolint (default: Dockerfile)\n"
-        printf "\033[33m[ 💡 EXAMPLE ] checkdocker Dockerfile.prod\033[0m\n"
+splitaudio() {
+    if [[ -z "$1" || "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
+        printf "\033[34m[ 🧠 SPLITAUDIO USAGE ]\033[0m\n"
+        printf "  \033[32msplitaudio <audio_file>\033[0m — Separate vocals & instruments via Demucs AI on NVIDIA CUDA\n"
+        printf "\033[33m[ 💡 EXAMPLE ] splitaudio song.wav\033[0m\n"
         return 0
     fi
-    if ! command -v hadolint &>/dev/null; then
-        printf "\033[33m[ ⚠️ MISSING ] 'hadolint' is not installed on openSUSE!\033[0m\n"
+    if [[ ! -f "$1" ]]; then
+        printf "\033[31m[ ❌ ERROR ] Target file '%s' not found in this directory! 🛑\033[0m\n" "$1"
         return 1
     fi
-    local file="${1:-Dockerfile}"
-    if [[ -f "$file" ]]; then
-        printf "\033[34m[ 🔍 LINTING ] Running Hadolint on '$file'...\033[0m\n"
-        hadolint "$file"
-    else
-        printf "\033[31m[ ❌ ERROR ] Dockerfile '$file' not found!\033[0m\n"
+
+    local TARGET_FILE=$(realpath "$1")
+    local CURRENT_DIR="$PWD"
+    local DEMUCS_DIR="$HOME/Demucs_AI"
+
+    if [[ ! -f "$DEMUCS_DIR/.venv/bin/activate" ]]; then
+        printf "\033[31m[ ❌ ERROR ] Demucs environment missing at '%s'!\033[0m\n" "$DEMUCS_DIR"
         return 1
     fi
+
+    _cleanup_demucs() {
+        type deactivate &>/dev/null && deactivate
+        popd &>/dev/null
+        trap - EXIT INT TERM
+    }
+    trap _cleanup_demucs EXIT INT TERM
+
+    printf "\033[34m[ 🧠 AI PROCESS ] Running Demucs neural network on CUDA (NVIDIA GPU)...\033[0m\n"
+    pushd "$DEMUCS_DIR" &>/dev/null || return 1
+    source .venv/bin/activate
+    demucs -d cuda -o "$CURRENT_DIR" "$TARGET_FILE"
 }
 
-checkcpp() {
-    if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
-        printf "\033[34m[ ⚙️ CHECKCPP USAGE ]\033[0m\n"
-        printf "  \033[32mcheckcpp [file_or_dir]\033[0m — Deep static code analysis for C/C++ via Cppcheck (default: .)\n"
-        printf "\033[33m[ 💡 EXAMPLE ] checkcpp src/main.cpp\033[0m\n"
+createsub() {
+    if [[ -z "$1" || "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
+        printf "\033[34m[ 🎙️ CREATESUB USAGE ]\033[0m\n"
+        printf "  \033[32mcreatesub <media_file>\033[0m — Transcribe speech / generate subtitles via Faster Whisper on CUDA\n"
+        printf "\033[33m[ 💡 EXAMPLE ] createsub interview.wav\033[0m\n"
         return 0
     fi
-    if ! command -v cppcheck &>/dev/null; then
-        printf "\033[33m[ ⚠️ MISSING ] 'cppcheck' not installed. Run: sudo zypper in cppcheck\033[0m\n"
+    if [[ ! -f "$1" ]]; then
+        printf "\033[31m[ ❌ ERROR ] Target file '%s' not found in this directory! 🛑\033[0m\n" "$1"
         return 1
     fi
-    local target="${1:-.}"
-    if [[ -e "$target" ]]; then
-        printf "\033[34m[ 🔍 ANALYSIS ] Running deep C/C++ analysis on '$target'... 🛠⚙️\033[0m\n"
-        cppcheck --enable=all --inconclusive --force "$target"
-    else
-        printf "\033[31m[ ❌ ERROR ] Directory or file '$target' not found!\033[0m\n"
+
+    local TARGET_FILE=$(realpath "$1")
+    local WHISPER_DIR="$HOME/Whisper_AI"
+    local OLD_LD_PATH="$LD_LIBRARY_PATH"
+
+    if [[ ! -f "$WHISPER_DIR/.venv/bin/activate" ]]; then
+        printf "\033[31m[ ❌ ERROR ] Faster Whisper environment missing at '%s'!\033[0m\n" "$WHISPER_DIR"
         return 1
     fi
+
+    _cleanup_whisper() {
+        type deactivate &>/dev/null && deactivate
+        export LD_LIBRARY_PATH="$OLD_LD_PATH"
+        popd &>/dev/null
+        trap - EXIT INT TERM
+    }
+    trap _cleanup_whisper EXIT INT TERM
+
+    printf "\033[34m[ 🚀 INITIALIZING ] Activating Faster Whisper Turbo context...\033[0m\n"
+    pushd "$WHISPER_DIR" &>/dev/null || return 1
+    source .venv/bin/activate
+
+    local SITE_PACKAGES=$(python3 -c "import site; print(site.getsitepackages()[0])")
+    export LD_LIBRARY_PATH="$SITE_PACKAGES/nvidia/cublas/lib:$SITE_PACKAGES/nvidia/cudnn/lib:$LD_LIBRARY_PATH"
+
+    python3 transcribe.py "$TARGET_FILE" && \
+    printf "\033[32m[ ✅ SUCCESS ] Transcription finished! Context restored to host openSUSE Leap.\033[0m\n"
 }
 
-checkshell() {
-    if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
-        printf "\033[34m[ 🐚 CHECKSHELL USAGE ]\033[0m\n"
-        printf "  \033[32mcheckshell [script.sh]\033[0m — Lint Bash/POSIX shell script via ShellCheck (default: script.sh)\n"
-        printf "\033[33m[ 💡 EXAMPLE ] checkshell deploy.sh\033[0m\n"
-        return 0
-    fi
-    if ! command -v shellcheck &>/dev/null; then
-        printf "\033[33m[ ⚠️ MISSING ] 'shellcheck' not installed. Run: sudo zypper in ShellCheck\033[0m\n"
-        return 1
-    fi
-    local file="${1:-script.sh}"
-    if [[ -f "$file" ]]; then
-        printf "\033[34m[ 🔍 LINTING ] Running ShellCheck on '$file'...\033[0m\n"
-        shellcheck "$file"
-    else
-        printf "\033[31m[ ❌ ERROR ] Bash script '$file' not found!\033[0m\n"
-        return 1
-    fi
-}
-
-venv() {
-    if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
-        printf "\033[34m[ 🐍 VENV USAGE ]\033[0m\n"
-        printf "  \033[32mvenv\033[0m — Create isolated Python '.venv', activate it & upgrade pip\n"
-        printf "\033[33m[ 💡 TIP ] Use 'va' to activate an already existing '.venv' directory.\033[0m\n"
-        return 0
-    fi
-    if [[ -d ".venv" ]]; then
-        printf "\033[33m[ 💡 INFO ] Virtual environment already exists. Run 'va' to activate it.\033[0m\n"
-    else
-        printf "\033[34m[ 🛠️ ENVIRONMENT ] Initializing Python venv in '.venv'...\033[0m\n"
-        python3 -m venv .venv
-
-        if [[ -f ".venv/bin/activate" ]]; then
-            printf "\033[34m[ 🚀 ACTIVATING ] Loading environment context...\033[0m\n"
-            source .venv/bin/activate
-            printf "\033[34m[ 🧹 UPGRADING ] Maximizing pip version...\033[0m\n"
-            pip install --upgrade pip &>/dev/null
-            printf "\033[32m[ 🎉 DONE ] Virtual environment is up, active and ready for development!\033[0m\n"
-        else
-            printf "\033[31m[ ❌ ERROR ] Critical failure during venv deployment!\033[0m\n"
-        fi
-    fi
-}
-
-va() {
-    if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
-        printf "\033[34m[ ⚡ VA USAGE ]\033[0m\n"
-        printf "  \033[32mva\033[0m — Activate local Python '.venv' in current directory (exit with 'deactivate')\n"
-        return 0
-    fi
-    if [[ -f ".venv/bin/activate" ]]; then
-        source .venv/bin/activate
-    else
-        printf "\033[31m[ ❌ ERROR ] Local active target '.venv' not found! Build it via 'venv' first.\033[0m\n"
-    fi
-}
-
-runpy() {
-    if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
-        printf "\033[34m[ 🐍 RUNPY USAGE ]\033[0m\n"
-        printf "  \033[32mrunpy [script.py]\033[0m — Execute Python script (auto-detects main.py or app.py)\n"
-        printf "\033[33m[ 💡 EXAMPLE ] runpy parser.py\033[0m\n"
-        return 0
-    fi
-    if [[ -n "$1" ]]; then
-        if [[ -f "$1" ]]; then
-            python3 "$1"
-        else
-            printf "\033[31m[ ❌ ERROR ] Direct file target '$1' not found!\033[0m\n"
-        fi
-    else
-        if [[ -f "main.py" ]]; then
-            python3 main.py
-        elif [[ -f "app.py" ]]; then
-            python3 app.py
-        else
-            printf "\033[33m[ 💡 INFO ] Provide target file (e.g. runpy script.py) or create main.py/app.py\033[0m\n"
-        fi
-    fi
-}
+# ==============================================================================
+# ☕ JAVA, JVM TOOLKIT & REVERSE ENGINEERING
+# ==============================================================================
 
 javainfo() {
     if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
@@ -644,43 +659,50 @@ usejava() {
 runjava() {
     if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
         printf "\033[34m[ ☕ RUNJAVA USAGE ]\033[0m\n"
-        printf "  \033[32mrunjava [File.java]\033[0m — Compile, execute & auto-clean .class bytecode (default: Main.java)\n"
-        printf "\033[33m[ 💡 EXAMPLE ] runjava Algorithm.java\033[0m\n"
+        printf "  \033[32mrunjava [File.java] [args...]\033[0m — Compile, execute & auto-clean .class bytecode (default: Main.java)\n"
+        printf "  \033[33m[ 💡 EXAMPLE ] runjava Algorithm.java --fast\033[0m\n"
         return 0
     fi
 
+    if ! command -v javac &>/dev/null; then
+        printf "\033[31m[ ❌ ERROR ] 'javac' compiler missing! Switch to full JDK via 'usejava 25' first. 🛑\033[0m\n"
+        return 1
+    fi
+
     local file="$1"
-    if [[ -z "$file" ]]; then
-        if [[ -f "Main.java" ]]; then
+    if [[ -n "$file" && -f "$file" ]]; then
+        shift
+    elif [[ -z "$file" || ! -f "$file" ]]; then
+        if [[ -f "Main.java" && ( -z "$file" || "$file" != *.java ) ]]; then
             file="Main.java"
+        elif [[ -n "$file" && ! -f "$file" ]]; then
+            printf "\033[31m[ ❌ ERROR ] Target file '%s' not found in this directory! 🛑\033[0m\n" "$file"
+            return 1
         else
             printf "\033[33m[ 💡 INFO ] Provide target file (e.g. runjava Script.java) or create Main.java\033[0m\n"
             return 1
         fi
     fi
 
-    if [[ ! -f "$file" ]]; then
-        printf "\033[31m[ ❌ ERROR ] Target file '$file' not found in this directory! 🛑\033[0m\n"
-        return 1
-    fi
+    local CLASS_NAME="${file%.java}"
 
-    local FILE_NAME="$file"
-    local CLASS_NAME="${FILE_NAME%.java}"
+    _cleanup_java() {
+        rm -f "${CLASS_NAME}.class" ${CLASS_NAME}\$*.class(N) 2>/dev/null
+        trap - EXIT INT TERM
+    }
+    trap _cleanup_java EXIT INT TERM
 
-    printf "\033[34m[ ⚙️ COMPILING ] Compiling %s via OpenJDK core...\033[0m\n" "$FILE_NAME"
+    printf "\033[34m[ ⚙️ COMPILING ] Compiling %s via OpenJDK core...\033[0m\n" "$file"
 
-    if javac "$FILE_NAME"; then
+    if javac "$file"; then
         printf "\033[32m[ 🎉 SUCCESS ] Compilation completed! Launching JVM environment...\033[0m\n"
         printf "\033[33m──────────────────────────────────────────────────\033[0m\n"
 
-        java "$CLASS_NAME"
+        java "$CLASS_NAME" "$@"
 
         printf "\033[33m──────────────────────────────────────────────────\033[0m\n"
         printf "\033[34m[ 🧼 CLEANING ] Purging temporary bytecode cache...\033[0m\n"
-
-        rm -f "${CLASS_NAME}.class" 2>/dev/null
-        rm -f ${CLASS_NAME}\$*.class(N) 2>/dev/null
-
+        _cleanup_java
         printf "\033[32m[ ✅ DONE ] System is clean, host context restored! 😎🏆\033[0m\n"
     else
         printf "\033[31m[ ❌ BUILD FAILED ] Target build crashed! Check your syntax inside VS Code.\033[0m\n"
@@ -701,7 +723,7 @@ decompilejava() {
     local jar_path="$HOME/.local/share/vineflower/vineflower.jar"
 
     if [[ ! -f "$jar_path" ]]; then
-        printf "\033[31m[ ❌ ERROR ] Vineflower core missing at '$jar_path'! 🛑\033[0m\n"
+        printf "\033[31m[ ❌ ERROR ] Vineflower core missing at '%s'! 🛑\033[0m\n" "$jar_path"
         return 1
     fi
 
@@ -716,7 +738,7 @@ decompilejava() {
     fi
 
     if [[ ! -f "$file" ]]; then
-        printf "\033[31m[ ❌ ERROR ] Target file '$file' not found in this directory! 🛑\033[0m\n"
+        printf "\033[31m[ ❌ ERROR ] Target file '%s' not found in this directory! 🛑\033[0m\n" "$file"
         return 1
     fi
 
@@ -773,12 +795,12 @@ bytecode() {
     local mode="$2"
 
     if [[ ! -f "$file" ]]; then
-        printf "\033[31m[ ❌ ERROR ] Target bytecode '$file' not found! Provide a .class file or place Main.class here. 🛑\033[0m\n"
+        printf "\033[31m[ ❌ ERROR ] Target bytecode '%s' not found! Provide a .class file or place Main.class here. 🛑\033[0m\n" "$file"
         return 1
     fi
 
     if ! command -v javap >/dev/null 2>&1; then
-        printf "\033[31m[ ❌ ERROR ] 'javap' utility not found! Is OpenJDK devel package installed? 🛑\033[0m\n"
+        printf "\033[31m[ ❌ ERROR ] 'javap' utility not found! Switch to full JDK via 'usejava 25' first. 🛑\033[0m\n"
         return 1
     fi
 
@@ -804,10 +826,21 @@ buildjar() {
         return 0
     fi
 
+    if ! command -v javac &>/dev/null || ! command -v jar &>/dev/null; then
+        printf "\033[31m[ ❌ ERROR ] 'javac' or 'jar' missing! Switch to full JDK via 'usejava 25' first. 🛑\033[0m\n"
+        return 1
+    fi
+
     local main_file="${1:-Main.java}"
 
     if [[ ! -f "$main_file" ]]; then
-        printf "\033[31m[ ❌ ERROR ] Entry point '$main_file' not found! Provide Main.java or pass target file. 🛑\033[0m\n"
+        printf "\033[31m[ ❌ ERROR ] Entry point '%s' not found! Provide Main.java or pass target file. 🛑\033[0m\n" "$main_file"
+        return 1
+    fi
+
+    local java_sources=(*.java(N))
+    if [[ ${#java_sources[@]} -eq 0 ]]; then
+        printf "\033[31m[ ❌ ERROR ] No .java source files found in current directory! 🛑\033[0m\n"
         return 1
     fi
 
@@ -815,24 +848,30 @@ buildjar() {
     local JAR_NAME="${2:-${MAIN_CLASS}.jar}"
     local BUILD_DIR=".tmp_jar_build_$$"
 
+    _cleanup_jar() {
+        rm -rf "$BUILD_DIR" 2>/dev/null
+        trap - EXIT INT TERM
+    }
+    trap _cleanup_jar EXIT INT TERM
+
     printf "\033[34m[ 📦 PACKAGING ] Compiling sources for entry point '%s'...\033[0m\n" "$MAIN_CLASS"
     printf "\033[33m──────────────────────────────────────────────────\033[0m\n"
 
     mkdir -p "$BUILD_DIR"
 
-    if javac -d "$BUILD_DIR" *.java; then
+    if javac -d "$BUILD_DIR" "${java_sources[@]}"; then
         printf "\033[34m[ ⚙️ ARCHIVING ] Building executable JAR '%s'...\033[0m\n" "$JAR_NAME"
         if jar cfe "$JAR_NAME" "$MAIN_CLASS" -C "$BUILD_DIR" .; then
-            rm -rf "$BUILD_DIR"
+            _cleanup_jar
             printf "\033[33m──────────────────────────────────────────────────\033[0m\n"
             printf "\033[32m[ 🎉 SUCCESS ] Executable archive '%s' is ready! Run it with: java -jar %s 😎🏆\033[0m\n" "$JAR_NAME" "$JAR_NAME"
         else
-            rm -rf "$BUILD_DIR"
+            _cleanup_jar
             printf "\033[31m[ ❌ FAILED ] JAR archiving crashed! 🛑\033[0m\n"
             return 1
         fi
     else
-        rm -rf "$BUILD_DIR"
+        _cleanup_jar
         printf "\033[33m──────────────────────────────────────────────────\033[0m\n"
         printf "\033[31m[ ❌ BUILD FAILED ] Compilation errors detected! Fix your code first. 🛑\033[0m\n"
         return 1
@@ -843,7 +882,7 @@ runjar() {
     if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
         printf "\033[34m[ ☕ RUNJAR USAGE ]\033[0m\n"
         printf "  \033[32mrunjar [app.jar] [args...]\033[0m — Run executable JAR on active JVM (auto-detects single .jar)\n"
-        printf "\033[33m[ 💡 EXAMPLE ] runjar server.jar --port 8080\033[0m\n"
+        printf "  \033[33m[ 💡 EXAMPLE ] runjar server.jar --port 8080\033[0m\n"
         return 0
     fi
 
@@ -865,7 +904,7 @@ runjar() {
     fi
 
     if [[ ! -f "$file" ]]; then
-        printf "\033[31m[ ❌ ERROR ] Archive '$file' not found in this directory! 🛑\033[0m\n"
+        printf "\033[31m[ ❌ ERROR ] Archive '%s' not found in this directory! 🛑\033[0m\n" "$file"
         return 1
     fi
 
@@ -888,8 +927,13 @@ findjavaclass() {
     if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
         printf "\033[34m[ 🔎 FINDJAVACLASS USAGE ]\033[0m\n"
         printf "  \033[32mfindjavaclass <ClassName>\033[0m — Recursively search for class inside all local .jar files\n"
-        printf "\033[33m[ 💡 EXAMPLE ] findjavaclass Quadrant\033[0m\n"
+        printf "  \033[33m[ 💡 EXAMPLE ] findjavaclass Quadrant\033[0m\n"
         return 0
+    fi
+
+    if ! command -v jar &>/dev/null; then
+        printf "\033[31m[ ❌ ERROR ] 'jar' utility missing! Switch to full JDK via 'usejava 25' first. 🛑\033[0m\n"
+        return 1
     fi
 
     local query="$1"
@@ -977,28 +1021,83 @@ runspring() {
     printf "\033[32m[ ✅ OFFLINE ] Spring Boot context gracefully terminated.\033[0m\n"
 }
 
-killport() {
+# ==============================================================================
+# 🚀 MULTI-LANGUAGE RUNNERS & ENVIRONMENTS
+# ==============================================================================
+
+venv() {
     if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
-        printf "\033[34m[ 💀 KILLPORT USAGE ]\033[0m\n"
-        printf "  \033[32mkillport [port]\033[0m — Force kill process occupying TCP port (default: 8080)\n"
-        printf "\033[33m[ 💡 EXAMPLE ] killport 3000\033[0m\n"
+        printf "\033[34m[ 🐍 VENV USAGE ]\033[0m\n"
+        printf "  \033[32mvenv\033[0m — Create isolated Python '.venv', activate it & upgrade pip\n"
+        printf "\033[33m[ 💡 TIP ] Use 'va' to activate an already existing '.venv' directory.\033[0m\n"
         return 0
     fi
-
-    local port="${1:-8080}"
-    local pid=$(lsof -ti :"$port" 2>/dev/null || fuser "$port"/tcp 2>/dev/null)
-    if [[ -n "$pid" ]]; then
-        kill -9 $pid && printf "\033[32m[ 💀 KILLED ] Freed port %s (PID: %s)\033[0m\n" "$port" "$pid"
+    if [[ -d ".venv" ]]; then
+        printf "\033[33m[ 💡 INFO ] Virtual environment already exists. Run 'va' to activate it.\033[0m\n"
     else
-        printf "\033[33m[ 💡 INFO ] Port %s is already free.\033[0m\n" "$port"
+        printf "\033[34m[ 🛠️ ENVIRONMENT ] Initializing Python venv in '.venv'...\033[0m\n"
+        python3 -m venv .venv
+
+        if [[ -f ".venv/bin/activate" ]]; then
+            printf "\033[34m[ 🚀 ACTIVATING ] Loading environment context...\033[0m\n"
+            source .venv/bin/activate
+            printf "\033[34m[ 🧹 UPGRADING ] Maximizing pip version...\033[0m\n"
+            pip install --upgrade pip &>/dev/null
+            printf "\033[32m[ 🎉 DONE ] Virtual environment is up, active and ready for development!\033[0m\n"
+        else
+            printf "\033[31m[ ❌ ERROR ] Critical failure during venv deployment!\033[0m\n"
+        fi
     fi
+}
+
+va() {
+    if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
+        printf "\033[34m[ ⚡ VA USAGE ]\033[0m\n"
+        printf "  \033[32mva\033[0m — Activate local Python '.venv' in current directory (exit with 'deactivate')\n"
+        return 0
+    fi
+    if [[ -f ".venv/bin/activate" ]]; then
+        source .venv/bin/activate
+    else
+        printf "\033[31m[ ❌ ERROR ] Local active target '.venv' not found! Build it via 'venv' first.\033[0m\n"
+    fi
+}
+
+runpy() {
+    if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
+        printf "\033[34m[ 🐍 RUNPY USAGE ]\033[0m\n"
+        printf "  \033[32mrunpy [script.py] [args...]\033[0m — Execute Python script (auto-detects main.py or app.py)\n"
+        printf "  \033[33m[ 💡 EXAMPLE ] runpy parser.py --fast\033[0m\n"
+        return 0
+    fi
+    local file=""
+    if [[ -n "$1" && -f "$1" ]]; then
+        file="$1"
+        shift
+    elif [[ -z "$1" || "$1" != *.py ]]; then
+        if [[ -f "main.py" ]]; then
+            file="main.py"
+        elif [[ -f "app.py" ]]; then
+            file="app.py"
+        elif [[ -n "$1" ]]; then
+            printf "\033[31m[ ❌ ERROR ] Direct file target '%s' not found!\033[0m\n" "$1"
+            return 1
+        else
+            printf "\033[33m[ 💡 INFO ] Provide target file (e.g. runpy script.py) or create main.py/app.py\033[0m\n"
+            return 1
+        fi
+    else
+        printf "\033[31m[ ❌ ERROR ] Direct file target '%s' not found!\033[0m\n" "$1"
+        return 1
+    fi
+    python3 "$file" "$@"
 }
 
 runc() {
     if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
         printf "\033[34m[ ⚙️ RUNC USAGE ]\033[0m\n"
-        printf "  \033[32mrunc [file.c]\033[0m — Compile with GCC (-O2 -Wall -lm), run & remove binary (default: main.c)\n"
-        printf "\033[33m[ 💡 EXAMPLE ] runc lab1.c\033[0m\n"
+        printf "  \033[32mrunc [file.c] [native] [args...]\033[0m — Compile with GCC (default: -O2 portable; 'native': -O3 -march=native), run & clean\n"
+        printf "  \033[33m[ 💡 EXAMPLE ] runc lab1.c native --fast\033[0m\n"
         return 0
     fi
 
@@ -1007,31 +1106,42 @@ runc() {
         return 1
     fi
 
-    local file="$1"
-    if [[ -z "$file" ]]; then
-        if [[ -f "main.c" ]]; then
-            file="main.c"
-        else
-            printf "\033[33m[ 💡 INFO ] Provide target file (e.g. runc script.c) or create main.c\033[0m\n"
-            return 1
-        fi
-    fi
-
-    if [[ ! -f "$file" ]]; then
-        printf "\033[31m[ ❌ ERROR ] Source file '$file' not found! 🛑\033[0m\n"
+    local file=""
+    if [[ -n "$1" && -f "$1" ]]; then
+        file="$1"
+        shift
+    elif [[ -f "main.c" && ( -z "$1" || "$1" != *.c ) ]]; then
+        file="main.c"
+    elif [[ -n "$1" ]]; then
+        printf "\033[31m[ ❌ ERROR ] Source file '%s' not found! 🛑\033[0m\n" "$1"
+        return 1
+    else
+        printf "\033[33m[ 💡 INFO ] Provide target file (e.g. runc script.c) or create main.c\033[0m\n"
         return 1
     fi
 
-    local FILE_NAME="$file"
-    local BIN_NAME="${FILE_NAME%.c}"
+    local mode="portable"
+    local cflags=(-O2 -Wall)
+    if [[ "$1" == "native" || "$1" == "--native" ]]; then
+        mode="native (-O3 -march=native -mtune=native)"
+        cflags=(-O3 -march=native -mtune=native -Wall)
+        shift
+    fi
 
-    printf "\033[34m[ ⚙️ COMPILING ] Compiling %s via GCC native engine...\033[0m\n" "$FILE_NAME"
-    if gcc -O2 -Wall "$FILE_NAME" -o "$BIN_NAME" -lm; then
+    local BIN_NAME="${file%.c}"
+    _cleanup_c() {
+        rm -f "$BIN_NAME" 2>/dev/null
+        trap - EXIT INT TERM
+    }
+    trap _cleanup_c EXIT INT TERM
+
+    printf "\033[34m[ ⚙️ COMPILING ] Compiling %s via GCC [%s]...\033[0m\n" "$file" "$mode"
+    if gcc "${cflags[@]}" "$file" -o "$BIN_NAME" -lm; then
         printf "\033[32m[ 🎉 SUCCESS ] Binary compiled! Launching executable host context...\033[0m\n"
         printf "\033[33m──────────────────────────────────────────────────\033[0m\n"
-        ./"$BIN_NAME"
+        ./"$BIN_NAME" "$@"
         printf "\033[33m──────────────────────────────────────────────────\033[0m\n"
-        rm -f "$BIN_NAME"
+        _cleanup_c
         printf "\033[32m[ ✅ DONE ] Sandbox runtime destroyed, system is clean! 😎🏆\033[0m\n"
     else
         printf "\033[31m[ ❌ BUILD FAILED ] GCC compiler crashed! Check your syntax inside VS Code.\033[0m\n"
@@ -1042,8 +1152,8 @@ runc() {
 runcpp() {
     if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
         printf "\033[34m[ ⚙️ RUNCPP USAGE ]\033[0m\n"
-        printf "  \033[32mruncpp [file.cpp]\033[0m — Compile with G++ (C++20 -O2), run & remove binary (default: main.cpp)\n"
-        printf "\033[33m[ 💡 EXAMPLE ] runcpp solution.cpp\033[0m\n"
+        printf "  \033[32mruncpp [file.cpp] [native] [args...]\033[0m — Compile with G++ C++20 (default: -O2 portable; 'native': -O3 -march=native), run & clean\n"
+        printf "  \033[33m[ 💡 EXAMPLE ] runcpp solution.cpp native\033[0m\n"
         return 0
     fi
 
@@ -1052,31 +1162,42 @@ runcpp() {
         return 1
     fi
 
-    local file="$1"
-    if [[ -z "$file" ]]; then
-        if [[ -f "main.cpp" ]]; then
-            file="main.cpp"
-        else
-            printf "\033[33m[ 💡 INFO ] Provide target file (e.g. runcpp script.cpp) or create main.cpp\033[0m\n"
-            return 1
-        fi
-    fi
-
-    if [[ ! -f "$file" ]]; then
-        printf "\033[31m[ ❌ ERROR ] Source file '$file' not found! 🛑\033[0m\n"
+    local file=""
+    if [[ -n "$1" && -f "$1" ]]; then
+        file="$1"
+        shift
+    elif [[ -f "main.cpp" && ( -z "$1" || "$1" != *.cpp ) ]]; then
+        file="main.cpp"
+    elif [[ -n "$1" ]]; then
+        printf "\033[31m[ ❌ ERROR ] Source file '%s' not found! 🛑\033[0m\n" "$1"
+        return 1
+    else
+        printf "\033[33m[ 💡 INFO ] Provide target file (e.g. runcpp script.cpp) or create main.cpp\033[0m\n"
         return 1
     fi
 
-    local FILE_NAME="$file"
-    local BIN_NAME="${FILE_NAME%.cpp}"
+    local mode="portable"
+    local cxxflags=(-O2 -Wall -std=c++20)
+    if [[ "$1" == "native" || "$1" == "--native" ]]; then
+        mode="native (-O3 -march=native -mtune=native)"
+        cxxflags=(-O3 -march=native -mtune=native -Wall -std=c++20)
+        shift
+    fi
 
-    printf "\033[34m[ ⚙️ COMPILING ] Compiling %s via G++ modern engine...\033[0m\n" "$FILE_NAME"
-    if g++ -O2 -Wall -std=c++20 "$FILE_NAME" -o "$BIN_NAME"; then
+    local BIN_NAME="${file%.cpp}"
+    _cleanup_cpp() {
+        rm -f "$BIN_NAME" 2>/dev/null
+        trap - EXIT INT TERM
+    }
+    trap _cleanup_cpp EXIT INT TERM
+
+    printf "\033[34m[ ⚙️ COMPILING ] Compiling %s via G++ [%s]...\033[0m\n" "$file" "$mode"
+    if g++ "${cxxflags[@]}" "$file" -o "$BIN_NAME"; then
         printf "\033[32m[ 🎉 SUCCESS ] Object built! Executing binary matrix...\033[0m\n"
         printf "\033[33m──────────────────────────────────────────────────\033[0m\n"
-        ./"$BIN_NAME"
+        ./"$BIN_NAME" "$@"
         printf "\033[33m──────────────────────────────────────────────────\033[0m\n"
-        rm -f "$BIN_NAME"
+        _cleanup_cpp
         printf "\033[32m[ ✅ DONE ] Space cleared, process completed successfully! 😎🏆\033[0m\n"
     else
         printf "\033[31m[ ❌ BUILD FAILED ] G++ architecture crashed! Check your syntax inside VS Code.\033[0m\n"
@@ -1087,9 +1208,14 @@ runcpp() {
 runcs() {
     if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
         printf "\033[34m[ 🚀 RUNCS USAGE ]\033[0m\n"
-        printf "  \033[32mruncs [project_name]\033[0m — Run existing .csproj via 'dotnet run', or scaffold new console app + open VS Code\n"
-        printf "\033[33m[ 💡 EXAMPLE ] runcs LabWork1\033[0m\n"
+        printf "  \033[32mruncs [project_name | -- args...]\033[0m — Run existing .csproj via 'dotnet run', or scaffold new console app + open VS Code\n"
+        printf "  \033[33m[ 💡 EXAMPLE ] runcs LabWork1\033[0m\n"
         return 0
+    fi
+
+    if ! command -v dotnet &>/dev/null; then
+        printf "\033[33m[ ⚠️ MISSING ] 'dotnet' SDK not installed!\033[0m\n"
+        return 1
     fi
 
     printf "\033[34m[ 🚀 .NET ] Detecting C# project configuration...\033[0m\n"
@@ -1100,7 +1226,12 @@ runcs() {
         printf "\033[34m[ ⚙️ RUNNING ] Executing active C# target project '%s'... 🛠️\033[0m\n" "${csproj##*/}"
         printf "\033[33m──────────────────────────────────────────────────\033[0m\n"
 
-        dotnet run
+        if [[ $# -gt 0 ]]; then
+            [[ "$1" == "--" ]] && shift
+            dotnet run -- "$@"
+        else
+            dotnet run
+        fi
 
         printf "\033[33m──────────────────────────────────────────────────\033[0m\n"
         printf "\033[32m[ ✅ DONE ] C# execution environment stopped.\033[0m\n"
@@ -1130,18 +1261,23 @@ runphp() {
     if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
         printf "\033[34m[ 🐘 RUNPHP USAGE ]\033[0m\n"
         printf "  \033[32mrunphp [script.php]\033[0m — Execute single PHP script, or start built-in server on http://localhost:8000 (if index.php exists)\n"
-        printf "\033[33m[ 💡 EXAMPLE ] runphp handler.php\033[0m\n"
+        printf "  \033[33m[ 💡 EXAMPLE ] runphp handler.php\033[0m\n"
         return 0
+    fi
+
+    if ! command -v php &>/dev/null; then
+        printf "\033[33m[ ⚠️ MISSING ] 'php' not installed. Run: sudo zypper in php8\033[0m\n"
+        return 1
     fi
 
     if [[ -n "$1" ]]; then
         if [[ -f "$1" ]]; then
-            printf "\033[34m[ 🐘 PHP ] Executing isolated server-side script '$1'...\033[0m\n"
+            printf "\033[34m[ 🐘 PHP ] Executing isolated server-side script '%s'...\033[0m\n" "$1"
             printf "\033[33m──────────────────────────────────────────────────\033[0m\n"
             php "$1"
             printf "\033[33m──────────────────────────────────────────────────\033[0m\n"
         else
-            printf "\033[31m[ ❌ ERROR ] PHP script target '$1' not found!\033[0m\n"
+            printf "\033[31m[ ❌ ERROR ] PHP script target '%s' not found!\033[0m\n" "$1"
             return 1
         fi
     else
@@ -1157,22 +1293,28 @@ runphp() {
 runnode() {
     if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
         printf "\033[34m[ 📦 RUNNODE USAGE ]\033[0m\n"
-        printf "  \033[32mrunnode [script.js]\033[0m — Run JS file, execute npm 'dev'/'start' from package.json, or launch server.js/app.js\n"
-        printf "\033[33m[ 💡 EXAMPLE ] runnode index.js\033[0m\n"
+        printf "  \033[32mrunnode [script.js] [args...]\033[0m — Run JS file, execute npm 'dev'/'start' from package.json, or launch server.js/app.js\n"
+        printf "  \033[33m[ 💡 EXAMPLE ] runnode index.js\033[0m\n"
         return 0
+    fi
+
+    if ! command -v node &>/dev/null; then
+        printf "\033[33m[ ⚠️ MISSING ] 'node' not installed. Run: sudo zypper in nodejs\033[0m\n"
+        return 1
     fi
 
     local target="$1"
 
     if [[ -n "$target" ]]; then
         if [[ -f "$target" ]]; then
-            printf "\033[34m[ 📦 NODE ] Executing isolated target script '$target'...\033[0m\n"
+            shift
+            printf "\033[34m[ 📦 NODE ] Executing isolated target script '%s'...\033[0m\n" "$target"
             printf "\033[33m──────────────────────────────────────────────────\033[0m\n"
-            node "$target"
+            node "$target" "$@"
             printf "\033[33m──────────────────────────────────────────────────\033[0m\n"
             return 0
         else
-            printf "\033[31m[ ❌ ERROR ] Direct JS target file '$target' not found!\033[0m\n"
+            printf "\033[31m[ ❌ ERROR ] Direct JS target file '%s' not found!\033[0m\n" "$target"
             return 1
         fi
     fi
@@ -1209,8 +1351,8 @@ runnode() {
 runlua() {
     if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
         printf "\033[34m[ 🌙 RUNLUA USAGE ]\033[0m\n"
-        printf "  \033[32mrunlua [script.lua]\033[0m — Execute Lua script (default: main.lua)\n"
-        printf "\033[33m[ 💡 EXAMPLE ] runlua game.lua\033[0m\n"
+        printf "  \033[32mrunlua [script.lua] [args...]\033[0m — Execute Lua script (default: main.lua)\n"
+        printf "  \033[33m[ 💡 EXAMPLE ] runlua game.lua\033[0m\n"
         return 0
     fi
 
@@ -1219,24 +1361,23 @@ runlua() {
         return 1
     fi
 
-    local file="$1"
-    if [[ -z "$file" ]]; then
-        if [[ -f "main.lua" ]]; then
-            file="main.lua"
-        else
-            printf "\033[33m[ 💡 INFO ] Provide target file (e.g. runlua script.lua) or create main.lua\033[0m\n"
-            return 1
-        fi
-    fi
-
-    if [[ ! -f "$file" ]]; then
-        printf "\033[31m[ ❌ ERROR ] Target script '$file' not found in this directory! 🛑\033[0m\n"
+    local file=""
+    if [[ -n "$1" && -f "$1" ]]; then
+        file="$1"
+        shift
+    elif [[ -f "main.lua" && ( -z "$1" || "$1" != *.lua ) ]]; then
+        file="main.lua"
+    elif [[ -n "$1" ]]; then
+        printf "\033[31m[ ❌ ERROR ] Target script '%s' not found in this directory! 🛑\033[0m\n" "$1"
+        return 1
+    else
+        printf "\033[33m[ 💡 INFO ] Provide target file (e.g. runlua script.lua) or create main.lua\033[0m\n"
         return 1
     fi
 
-    printf "\033[34m[ 🌙 LUA ] Executing lightweight script context for '$file'... ⚙️\033[0m\n"
+    printf "\033[34m[ 🌙 LUA ] Executing lightweight script context for '%s'... ⚙️\033[0m\n" "$file"
     printf "\033[33m──────────────────────────────────────────────────\033[0m\n"
-    lua "$file"
+    lua "$file" "$@"
     printf "\033[33m──────────────────────────────────────────────────\033[0m\n"
     printf "\033[32m[ ✅ DONE ] Lua execution thread closed cleanly.\033[0m\n"
 }
@@ -1245,7 +1386,7 @@ runsql() {
     if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
         printf "\033[34m[ 🐘 RUNSQL USAGE ]\033[0m\n"
         printf "  \033[32mrunsql [file.sql] [db_name]\033[0m — Run SQL script in PostgreSQL with ON_ERROR_STOP=1 (default: schema.sql / query.sql, db: \$USER)\n"
-        printf "\033[33m[ 💡 EXAMPLE ] runsql init.sql mydb\033[0m\n"
+        printf "  \033[33m[ 💡 EXAMPLE ] runsql init.sql mydb\033[0m\n"
         return 0
     fi
 
@@ -1267,7 +1408,7 @@ runsql() {
     fi
 
     if [[ ! -f "$file" ]]; then
-        printf "\033[31m[ ❌ ERROR ] SQL file target '$file' not found! 🛑\033[0m\n"
+        printf "\033[31m[ ❌ ERROR ] SQL file target '%s' not found! 🛑\033[0m\n" "$file"
         return 1
     fi
 
@@ -1285,7 +1426,7 @@ runsql() {
     if [[ $EXIT_CODE -eq 0 ]]; then
         printf "\033[32m[ 🎉 SUCCESS ] Queries executed. Database transaction state committed! 🏆\033[0m\n"
     else
-        printf "\033[31m[ ❌ ERROR ] Postgres engine returned crash code $EXIT_CODE. Check your SQL constraints.\033[0m\n"
+        printf "\033[31m[ ❌ ERROR ] Postgres engine returned crash code %d. Check your SQL constraints.\033[0m\n" "$EXIT_CODE"
         return $EXIT_CODE
     fi
 }
@@ -1293,13 +1434,16 @@ runsql() {
 runsh() {
     if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
         printf "\033[34m[ 🐚 RUNSH USAGE ]\033[0m\n"
-        printf "  \033[32mrunsh [script.sh]\033[0m — Auto-grant +x permissions and run shell script (auto-detects script.sh / build.sh / deploy.sh)\n"
-        printf "\033[33m[ 💡 EXAMPLE ] runsh install.sh\033[0m\n"
+        printf "  \033[32mrunsh [script.sh] [args...]\033[0m — Auto-grant +x permissions and run shell script (auto-detects script.sh / build.sh / deploy.sh)\n"
+        printf "  \033[33m[ 💡 EXAMPLE ] runsh install.sh --force\033[0m\n"
         return 0
     fi
 
-    local file="$1"
-    if [[ -z "$file" ]]; then
+    local file=""
+    if [[ -n "$1" && -f "$1" ]]; then
+        file="$1"
+        shift
+    elif [[ -z "$1" || "$1" != *.sh ]]; then
         if [[ -f "script.sh" ]]; then
             file="script.sh"
         elif [[ -f "build.sh" ]]; then
@@ -1311,14 +1455,18 @@ runsh() {
 
     if [[ -n "$file" && -f "$file" ]]; then
         if [[ ! -x "$file" ]]; then
-            printf "\033[33m[ 💡 INFO ] Target '$file' is not executable. Granting +x permissions... 🔐\033[0m\n"
+            printf "\033[33m[ 💡 INFO ] Target '%s' is not executable. Granting +x permissions... 🔐\033[0m\n" "$file"
             chmod +x "$file"
         fi
 
-        printf "\033[34m[ 🐚 SHELL ] Launching bash script engine for '$file'... 🚀\033[0m\n"
+        printf "\033[34m[ 🐚 SHELL ] Launching bash script engine for '%s'... 🚀\033[0m\n" "$file"
         printf "\033[33m──────────────────────────────────────────────────\033[0m\n"
 
-        ./"$file"
+        if [[ "$file" == */* ]]; then
+            "$file" "$@"
+        else
+            ./"$file" "$@"
+        fi
 
         printf "\033[33m──────────────────────────────────────────────────\033[0m\n"
         printf "\033[32m[ ✅ DONE ] Shell execution context closed successfully.\033[0m\n"
@@ -1328,163 +1476,71 @@ runsh() {
     fi
 }
 
-readdocs() {
+# ==============================================================================
+# 🔍 STATIC ANALYSIS, LINTERS & DEPENDENCY UPDATERS
+# ==============================================================================
+
+checkdocker() {
     if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
-        printf "\033[34m[ 📖 READDOCS USAGE ]\033[0m\n"
-        printf "  \033[32mreaddocs <command|update>\033[0m — Fetch quick tldr examples (falls back to 'man') or sync offline cache\n"
-        printf "\033[33m[ 💡 EXAMPLE ] readdocs tar\033[0m\n"
+        printf "\033[34m[ 🐳 CHECKDOCKER USAGE ]\033[0m\n"
+        printf "  \033[32mcheckdocker [Dockerfile]\033[0m — Lint Dockerfile best practices via Hadolint (default: Dockerfile)\n"
+        printf "  \033[33m[ 💡 EXAMPLE ] checkdocker Dockerfile.prod\033[0m\n"
         return 0
     fi
-
-    if ! command -v tldr &>/dev/null; then
-        printf "\033[33m[ ⚠️ MISSING ] 'tldr' (tealdeer) binary not found in ~/.local/bin! 🛑\033[0m\n"
+    if ! command -v hadolint &>/dev/null; then
+        printf "\033[33m[ ⚠️ MISSING ] 'hadolint' is not installed on openSUSE!\033[0m\n"
         return 1
     fi
-
-    local cmd="$1"
-    if [[ -z "$cmd" ]]; then
-        printf "\033[33m[ 💡 INFO ] Usage: readdocs <command> (e.g. 'readdocs grep') or 'readdocs update' to sync cache.\033[0m\n"
-        return 1
-    fi
-
-    if [[ "$cmd" == "update" ]]; then
-        printf "\033[34m[ 🔄 SYNCING ] Updating tealdeer (tldr) offline pages cache...\033[0m\n"
-        tldr --update && printf "\033[32m[ ✅ DONE ] Documentation cache is fresh and ready! 📚😎\033[0m\n"
-        return 0
-    fi
-
-    printf "\033[34m[ 📖 CHEATSHEET ] Fetching quick examples for '%s'...\033[0m\n" "$cmd"
-    printf "\033[33m──────────────────────────────────────────────────\033[0m\n"
-
-    if ! tldr "$cmd" 2>/dev/null; then
-        printf "\033[33m[ 🤷 NOT IN TLDR ] '%s' not found in tldr cache. Falling back to 'man %s'... 📜\033[0m\n" "$cmd" "$cmd"
-        sleep 0.6
-        man "$cmd"
-    fi
-}
-
-workwithmd() {
-    if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
-        printf "\033[34m[ 📝 WORKWITHMD USAGE ]\033[0m\n"
-        printf "  \033[32mworkwithmd [file.md]\033[0m — Render formatted Markdown in terminal via Glow (default: README.md)\n"
-        printf "\033[33m[ 💡 EXAMPLE ] workwithmd NOTES.md\033[0m\n"
-        return 0
-    fi
-
-    if ! command -v glow &>/dev/null; then
-        printf "\033[33m[ ⚠️ MISSING ] 'glow' not installed. Run: sudo zypper in glow\033[0m\n"
-        return 1
-    fi
-
-    local file="${1:-README.md}"
+    local file="${1:-Dockerfile}"
     if [[ -f "$file" ]]; then
-        printf "\033[34m[ 📖 READING ] Rendering Markdown file '$file'...\033[0m\n"
-        glow "$file"
+        printf "\033[34m[ 🔍 LINTING ] Running Hadolint on '%s'...\033[0m\n" "$file"
+        hadolint "$file"
     else
-        printf "\033[31m[ ❌ ERROR ] Markdown file '$file' not found!\033[0m\n"
+        printf "\033[31m[ ❌ ERROR ] Dockerfile '$file' not found!\033[0m\n"
         return 1
     fi
 }
 
-workwithlogs() {
+checkcpp() {
     if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
-        printf "\033[34m[ 📜 WORKWITHLOGS USAGE ]\033[0m\n"
-        printf "  \033[32mworkwithlogs [file_or_dir]\033[0m — Launch interactive log navigator lnav (default: system/journal logs)\n"
-        printf "\033[33m[ 💡 EXAMPLE ] workwithlogs /var/log/apache2/\033[0m\n"
+        printf "\033[34m[ ⚙️ CHECKCPP USAGE ]\033[0m\n"
+        printf "  \033[32mcheckcpp [file_or_dir]\033[0m — Deep static code analysis for C/C++ via Cppcheck (default: .)\n"
+        printf "  \033[33m[ 💡 EXAMPLE ] checkcpp src/main.cpp\033[0m\n"
         return 0
     fi
-
-    if ! command -v lnav &>/dev/null; then
-        printf "\033[33m[ ⚠️ MISSING ] 'lnav' not installed in ~/.local/bin!\033[0m\n"
+    if ! command -v cppcheck &>/dev/null; then
+        printf "\033[33m[ ⚠️ MISSING ] 'cppcheck' not installed. Run: sudo zypper in cppcheck\033[0m\n"
         return 1
     fi
-
-    if [[ $# -eq 0 ]]; then
-        printf "\033[34m[ 📜 LOGS ] Launching interactive system & service logs navigator...\033[0m\n"
-        lnav
-    elif [[ -f "$1" || -d "$1" ]]; then
-        printf "\033[34m[ 📜 LOGS ] Analyzing log target '$1'...\033[0m\n"
-        lnav "$@"
+    local target="${1:-.}"
+    if [[ -e "$target" ]]; then
+        printf "\033[34m[ 🔍 ANALYSIS ] Running deep C/C++ analysis on '%s'... 🛠⚙️\033[0m\n" "$target"
+        cppcheck --enable=all --inconclusive --force "$target"
     else
-        printf "\033[31m[ ❌ ERROR ] Log file or directory '$1' not found!\033[0m\n"
+        printf "\033[31m[ ❌ ERROR ] Directory or file '$target' not found!\033[0m\n"
         return 1
     fi
 }
 
-genpass() {
+checkshell() {
     if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
-        printf "\033[34m[ 🔐 GENPASS USAGE ]\033[0m\n"
-        printf "  \033[32mgenpass [length]\033[0m — Generate strong random password via pwgen & copy to clipboard (default: 20)\n"
-        printf "\033[33m[ 💡 EXAMPLE ] genpass 32\033[0m\n"
+        printf "\033[34m[ 🐚 CHECKSHELL USAGE ]\033[0m\n"
+        printf "  \033[32mcheckshell [script.sh]\033[0m — Lint Bash/POSIX shell script via ShellCheck (default: script.sh)\n"
+        printf "  \033[33m[ 💡 EXAMPLE ] checkshell deploy.sh\033[0m\n"
         return 0
     fi
-
-    local len="${1:-20}"
-    pwgen -sy "$len" 1 | tee >(wl-copy 2>/dev/null || xclip -selection clipboard 2>/dev/null)
-    printf "\033[32m[ 🔐 COPIED ] Strong %s-char password generated & copied to clipboard!\033[0m\n" "$len"
-}
-
-extract() {
-    if [[ -z "$1" || "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
-        printf "\033[34m[ 🗜️ EXTRACT USAGE ]\033[0m\n"
-        printf "  \033[32mextract <archive>\033[0m — Universal archive unpacker (.zip, .jar/.war, .tar.*, .tgz, .txz, .7z, .rar, .gz, .xz, .zst)\n"
-        printf "\033[33m[ 💡 EXAMPLE ] extract project.tar.zst\033[0m\n"
-        return 0
-    fi
-
-    if [[ -f "$1" ]]; then
-        case "$1" in
-            *.zip)          ripunzip unzip-file "$1" ;;
-            *.jar|*.war)    ripunzip unzip-file "$1" -d "${1%.*}" ;;
-            *.tar.*)        tar -xf "$1" ;;
-            *.tgz)          tar -xzf "$1" ;;
-            *.txz)          tar -xJf "$1" ;;
-            *.7z)           7z x "$1" ;;
-            *.rar)          unrar x "$1" ;;
-            *.gz)           gunzip "$1" ;;
-            *.xz)           unxz "$1" ;;
-            *.zst)          unzstd "$1" ;;
-            *)              printf "\033[31m[ ❌ ERROR ] Unknown archive format: '$1'\033[0m\n"; return 1 ;;
-        esac
-    else
-        printf "\033[31m[ ❌ ERROR ] Archive file '$1' not found!\033[0m\n"
+    if ! command -v shellcheck &>/dev/null; then
+        printf "\033[33m[ ⚠️ MISSING ] 'shellcheck' not installed. Run: sudo zypper in ShellCheck\033[0m\n"
         return 1
     fi
-}
-
-update-all() {
-    if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
-        printf "\033[34m[ 🔄 UPDATE-ALL USAGE ]\033[0m\n"
-        printf "  \033[32mupdate-all\033[0m — Sync & upgrade openSUSE Zypper packages, Pipx tools, Flatpak apps & check reboot status\n"
-        return 0
-    fi
-
-    printf "\033[34m=== 1. Upgrading openSUSE Leap Repos & Core System ===\033[0m\n"
-    sudo zypper ref && sudo zypper up
-
-    printf "\033[34m=== 2. Upgrading Isolated Pipx Applications ===\033[0m\n"
-    if command -v pipx &>/dev/null; then
-        pipx upgrade-all
+    local file="${1:-script.sh}"
+    if [[ -f "$file" ]]; then
+        printf "\033[34m[ 🔍 LINTING ] Running ShellCheck on '%s'...\033[0m\n" "$file"
+        shellcheck "$file"
     else
-        printf "\033[33m[ 💡 INFO ] 'pipx' not installed, skipping Python CLI tools.\033[0m\n"
+        printf "\033[31m[ ❌ ERROR ] Bash script '$file' not found!\033[0m\n"
+        return 1
     fi
-
-    printf "\033[34m=== 3. Upgrading Isolated Flatpak Applications ===\033[0m\n"
-    if command -v flatpak &>/dev/null; then
-        flatpak update
-    fi
-
-    printf "\033[34m=== 4. Checking Reboot Requirement ===\033[0m\n"
-    sudo zypper needs-rebooting
-    local reboot_status=$?
-
-    if [[ $reboot_status -eq 102 ]]; then
-        printf "\033[33m[ ⚠️  REBOOT ] Core libraries or kernel updated — reboot recommended!\033[0m\n"
-    elif [[ $reboot_status -eq 0 ]]; then
-        printf "\033[32m[ ✅ OK ] No reboot required.\033[0m\n"
-    fi
-
-    printf "\033[32mopenSUSE system synchronization completed successfully! 🚀🔥\033[0m\n"
 }
 
 up-venv() {
@@ -1515,9 +1571,14 @@ up-node() {
         return 0
     fi
 
+    if ! command -v npm &>/dev/null; then
+        printf "\033[33m[ ⚠️ MISSING ] 'npm' not installed. Run: sudo zypper in npm\033[0m\n"
+        return 1
+    fi
+
     local target="${1:-package.json}"
     if [[ -f "$target" ]]; then
-        printf "\033[34m[ 📦 NODE ] Upgrading all local npm dependencies based on '$target'... 📦🚀\033[0m\n"
+        printf "\033[34m[ 📦 NODE ] Upgrading all local npm dependencies based on '%s'... 📦🚀\033[0m\n" "$target"
         npm update
         printf "\033[32m[ 🎉 SUCCESS ] All local dependencies are up to date! ✅\033[0m\n"
     else
@@ -1526,11 +1587,183 @@ up-node() {
     fi
 }
 
+# ==============================================================================
+# 🛠️ VIEWERS, DOCS, ARCHIVES & SECURITY UTILS
+# ==============================================================================
+
+readdocs() {
+    if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
+        printf "\033[34m[ 📖 READDOCS USAGE ]\033[0m\n"
+        printf "  \033[32mreaddocs <command|update>\033[0m — Fetch quick tldr examples (falls back to 'man') or sync offline cache\n"
+        printf "  \033[33m[ 💡 EXAMPLE ] readdocs tar\033[0m\n"
+        return 0
+    fi
+
+    if ! command -v tldr &>/dev/null; then
+        printf "\033[33m[ ⚠️ MISSING ] 'tldr' (tlrc) binary not found! Run: sudo zypper in tlrc\033[0m\n"
+        return 1
+    fi
+
+    local cmd="$1"
+    if [[ -z "$cmd" ]]; then
+        printf "\033[33m[ 💡 INFO ] Usage: readdocs <command> (e.g. 'readdocs grep') or 'readdocs update' to sync cache.\033[0m\n"
+        return 1
+    fi
+
+    if [[ "$cmd" == "update" ]]; then
+        printf "\033[34m[ 🔄 SYNCING ] Updating tlrc (tldr) offline pages cache...\033[0m\n"
+        tldr --update && printf "\033[32m[ ✅ DONE ] Documentation cache is fresh and ready! 📚😎\033[0m\n"
+        return 0
+    fi
+
+    printf "\033[34m[ 📖 CHEATSHEET ] Fetching quick examples for '%s'...\033[0m\n" "$cmd"
+    printf "\033[33m──────────────────────────────────────────────────\033[0m\n"
+
+    if ! tldr "$cmd" 2>/dev/null; then
+        printf "\033[33m[ 🤷 NOT IN TLDR ] '%s' not found in tldr cache. Falling back to 'man %s'... 📜\033[0m\n" "$cmd" "$cmd"
+        sleep 0.6
+        man "$cmd"
+    fi
+}
+
+workwithmd() {
+    if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
+        printf "\033[34m[ 📝 WORKWITHMD USAGE ]\033[0m\n"
+        printf "  \033[32mworkwithmd [file.md]\033[0m — Render formatted Markdown in terminal via Glow (default: README.md)\n"
+        printf "  \033[33m[ 💡 EXAMPLE ] workwithmd NOTES.md\033[0m\n"
+        return 0
+    fi
+
+    if ! command -v glow &>/dev/null; then
+        printf "\033[33m[ ⚠️ MISSING ] 'glow' not installed. Run: sudo zypper in glow\033[0m\n"
+        return 1
+    fi
+
+    local file="${1:-README.md}"
+    if [[ -f "$file" ]]; then
+        printf "\033[34m[ 📖 READING ] Rendering Markdown file '%s'...\033[0m\n" "$file"
+        glow "$file"
+    else
+        printf "\033[31m[ ❌ ERROR ] Markdown file '%s' not found!\033[0m\n" "$file"
+        return 1
+    fi
+}
+
+workwithlogs() {
+    if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
+        printf "\033[34m[ 📜 WORKWITHLOGS USAGE ]\033[0m\n"
+        printf "  \033[32mworkwithlogs [file_or_dir]\033[0m — Launch interactive log navigator lnav (default: system/journal logs)\n"
+        printf "  \033[33m[ 💡 EXAMPLE ] workwithlogs /var/log/apache2/\033[0m\n"
+        return 0
+    fi
+
+    if ! command -v lnav &>/dev/null; then
+        printf "\033[33m[ ⚠️ MISSING ] 'lnav' not installed! Run: sudo zypper in lnav\033[0m\n"
+        return 1
+    fi
+
+    if [[ $# -eq 0 ]]; then
+        printf "\033[34m[ 📜 LOGS ] Launching interactive system & service logs navigator...\033[0m\n"
+        lnav
+    elif [[ -f "$1" || -d "$1" ]]; then
+        printf "\033[34m[ 📜 LOGS ] Analyzing log target '%s'...\033[0m\n" "$1"
+        lnav "$@"
+    else
+        printf "\033[31m[ ❌ ERROR ] Log file or directory '%s' not found!\033[0m\n" "$1"
+        return 1
+    fi
+}
+
+genpass() {
+    if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
+        printf "\033[34m[ 🔐 GENPASS USAGE ]\033[0m\n"
+        printf "  \033[32mgenpass [length]\033[0m — Generate strong random password via pwgen & copy to clipboard (default: 20)\n"
+        printf "  \033[33m[ 💡 EXAMPLE ] genpass 32\033[0m\n"
+        return 0
+    fi
+
+    if ! command -v pwgen &>/dev/null; then
+        printf "\033[33m[ ⚠️ MISSING ] 'pwgen' not installed. Run: sudo zypper in pwgen\033[0m\n"
+        return 1
+    fi
+
+    local len="${1:-20}"
+    local pass
+    pass=$(pwgen -sy "$len" 1) || return 1
+    printf "%s\n" "$pass"
+
+    if command -v wl-copy &>/dev/null && [[ -n "$WAYLAND_DISPLAY" ]]; then
+        printf "%s" "$pass" | wl-copy
+        printf "\033[32m[ 🔐 COPIED ] Strong %s-char password generated & copied via Wayland clipboard!\033[0m\n" "$len"
+    elif command -v xclip &>/dev/null; then
+        printf "%s" "$pass" | xclip -selection clipboard
+        printf "\033[32m[ 🔐 COPIED ] Strong %s-char password generated & copied via X11 clipboard!\033[0m\n" "$len"
+    else
+        printf "\033[33m[ ⚠️ CLIPBOARD ] Password printed above (install 'wl-clipboard' or 'xclip' to auto-copy).\033[0m\n"
+    fi
+}
+
+extract() {
+    if [[ -z "$1" || "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
+        printf "\033[34m[ 🗜️ EXTRACT USAGE ]\033[0m\n"
+        printf "  \033[32mextract <archive>\033[0m — Universal archive unpacker (.zip, .jar/.war, .tar.*, .tgz, .txz, .7z, .rar, .gz, .xz, .zst)\n"
+        printf "  \033[33m[ 💡 EXAMPLE ] extract project.tar.zst\033[0m\n"
+        return 0
+    fi
+
+    if [[ -f "$1" ]]; then
+        case "$1" in
+            *.zip)          ripunzip unzip-file "$1" ;;
+            *.jar|*.war)    ripunzip unzip-file "$1" -d "${1%.*}" ;;
+            *.tar.*)        tar -xf "$1" ;;
+            *.tgz)          tar -xzf "$1" ;;
+            *.txz)          tar -xJf "$1" ;;
+            *.7z)           7z x "$1" ;;
+            *.rar)          unrar x "$1" ;;
+            *.gz)           gunzip "$1" ;;
+            *.xz)           unxz "$1" ;;
+            *.zst)          unzstd "$1" ;;
+            *)              printf "\033[31m[ ❌ ERROR ] Unknown archive format: '%s'\033[0m\n" "$1"; return 1 ;;
+        esac
+    else
+        printf "\033[31m[ ❌ ERROR ] Archive file '%s' not found!\033[0m\n" "$1"
+        return 1
+    fi
+}
+
+# ==============================================================================
+# 🌐 NETWORK, WEB SERVERS, API CLIENT & DOCKER
+# ==============================================================================
+
+killport() {
+    if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
+        printf "\033[34m[ 💀 KILLPORT USAGE ]\033[0m\n"
+        printf "  \033[32mkillport [port]\033[0m — Force kill process(es) occupying TCP port (default: 8080)\n"
+        printf "  \033[33m[ 💡 EXAMPLE ] killport 3000\033[0m\n"
+        return 0
+    fi
+
+    local port="${1:-8080}"
+    local pids=""
+    if command -v lsof &>/dev/null; then
+        pids=$(lsof -ti :"$port" 2>/dev/null)
+    elif command -v fuser &>/dev/null; then
+        pids=$(fuser "$port"/tcp 2>/dev/null | tr -s ' ' '\n' | grep -E '^[0-9]+$')
+    fi
+
+    if [[ -n "$pids" ]]; then
+        printf "%s\n" "$pids" | xargs -r kill -9
+        printf "\033[32m[ 💀 KILLED ] Freed port %s (PID: %s)\033[0m\n" "$port" "$(echo "$pids" | tr '\n' ' ' | sed 's/ $//')"
+    else
+        printf "\033[33m[ 💡 INFO ] Port %s is already free.\033[0m\n" "$port"
+    fi
+}
+
 apache() {
     if [[ -z "$1" || "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
         printf "\033[34m[ 🌐 APACHE USAGE ]\033[0m\n"
         printf "  \033[32mapache <start|stop|status|restart>\033[0m — Control Apache2 & PHP-FPM systemd services\n"
-        printf "\033[33m[ 💡 EXAMPLE ] apache start\033[0m\n"
+        printf "  \033[33m[ 💡 EXAMPLE ] apache start\033[0m\n"
         return 0
     fi
 
@@ -1567,7 +1800,7 @@ api() {
         printf "  \033[32mapi patch <url> [data...]\033[0m     — Send HTTP PATCH JSON request\n"
         printf "  \033[32mapi delete <url> [params...]\033[0m  — Send HTTP DELETE request\n"
         printf "  \033[32mapi head <url>\033[0m                — Fetch response headers only\n"
-        printf "\033[33m[ 💡 EXAMPLE ] api post https://httpbin.org user=kirill role=dev\033[0m\n"
+        printf "  \033[33m[ 💡 EXAMPLE ] api post https://httpbin.org user=kirill role=dev\033[0m\n"
         return 0
     fi
 
@@ -1634,28 +1867,9 @@ dclean() {
     fi
 }
 
-cleanpip() {
-    if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
-        printf "\033[34m[ 🧹 CLEANPIP USAGE ]\033[0m\n"
-        printf "  \033[32mcleanpip\033[0m — Purge downloaded pip wheels & HTTP cache and report freed disk space\n"
-        return 0
-    fi
-
-    if ! command -v pip &>/dev/null; then
-        printf "\033[33m[ ⚠️ MISSING ] 'pip' not found in current environment!\033[0m\n"
-        return 1
-    fi
-
-    local cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}/pip"
-    local before_size="0B"
-    [[ -d "$cache_dir" ]] && before_size=$(du -sh "$cache_dir" 2>/dev/null | awk '{print $1}')
-
-    printf "\033[34m[ 🧹 PIP CACHE ] Purging downloaded wheels & HTTP cache (size: %s)...\033[0m\n" "$before_size"
-    pip cache purge 2>/dev/null
-    rm -rf "$cache_dir"/* 2>/dev/null
-    printf "\033[32m[ ✅ DONE ] Pip cache purged (%s freed)!\033[0m\n" "$before_size"
-}
-
+# ==============================================================================
+# ⚡ ALIASES & SHORTCUTS
+# ==============================================================================
 
 alias myosinfo="fastfetch"
 alias gitprinfo="onefetch"
@@ -1675,3 +1889,49 @@ alias workwithdocker="lazydocker"
 alias workwithfiles="yazi"
 alias workwithsql="sqlit"
 alias davinci="prime-run /opt/resolve/bin/resolve"
+
+# ==============================================================================
+# ⌨️ ZSH TAB-COMPLETION FOR CUSTOM FUNCTIONS
+# ==============================================================================
+
+_myhelp_comp() {
+    local -a categories=(
+        'java:Java 8/17/21/25, Gradle, Spring, JAR & Vineflower'
+        'dev:Python, C/C++, C#, PHP, Node, Lua, SQL, Shell & Linters'
+        'media:yt-dlp, FFmpeg, DaVinci Resolve, Demucs & Whisper'
+        'ops:Docker, Apache2, Ports, Network & lnav Logs'
+        'sys:openSUSE updates, OPI codecs, ZSH config & Power'
+        'tools:Yazi, Lazygit, API (xh), Sqlit, Glow, Extract & Passwords'
+    )
+    _describe 'category' categories
+}
+compdef _myhelp_comp myhelp
+
+_usejava_comp() {
+    local -a versions=(
+        '8:OpenJDK 8 JRE (Minecraft 1.8–1.16.5)'
+        '17:OpenJDK 17 JDK (Minecraft 1.17–1.20.4)'
+        '21:OpenJDK 21 JDK (Minecraft 1.20.5–1.21.x)'
+        '25:OpenJDK 25 JDK (Modern default, Spring, JavaFX)'
+    )
+    _describe 'java version' versions
+}
+compdef _usejava_comp usejava
+
+_yt_comp() {
+    local -a modes=('best:Highest available quality' '1080:Up to 1080p MP4' 'mp3:Best quality MP3 audio')
+    _describe 'yt mode' modes
+}
+compdef _yt_comp yt
+
+_apache_comp() {
+    local -a actions=('start:Start Apache2 & PHP-FPM' 'stop:Stop Apache2 & PHP-FPM' 'restart:Restart services' 'status:Check systemd status')
+    _describe 'apache action' actions
+}
+compdef _apache_comp apache
+
+_api_comp() {
+    local -a methods=('get:HTTP GET' 'post:HTTP POST JSON' 'put:HTTP PUT JSON' 'patch:HTTP PATCH JSON' 'delete:HTTP DELETE' 'head:HTTP HEAD' 'options:HTTP OPTIONS')
+    _describe 'http method' methods
+}
+compdef _api_comp api
