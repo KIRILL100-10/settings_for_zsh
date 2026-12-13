@@ -102,10 +102,11 @@ mediahelp() {
     printf "  \033[32m%-28s\033[0m %s\n" "checkmedia <file>"           "Inspect video/audio codecs & metadata (mediainfo)"
 
     printf "\n\033[33m[ 🎞️ FFMPEG TRANSCODING (CUDA / NVENC) ]\033[0m\n"
-    printf "  \033[32m%-28s\033[0m %s\n" "tomov <file> [lb|sq|hq]"     "Transcode to DNxHR .mov + PCM 24-bit (def: sq)"
+    printf "  \033[32m%-28s\033[0m %s\n" "tomov <file> [lb|sq|hq]"     "Transcode to DNxHR .mov + All Audio PCM 24-bit"
     printf "  \033[32m%-28s\033[0m %s\n" "tomp4 <file> [cq]"           "Compress to H.264 MP4 via RTX NVENC + 320k AAC"
     printf "  \033[32m%-28s\033[0m %s\n" "extsound <file>"             "Extract audio track to studio WAV 24-bit 48kHz"
     printf "  \033[32m%-28s\033[0m %s\n" "towav <file>"                "Convert audio to studio WAV 24-bit PCM 48kHz"
+    printf "  \033[32m%-28s\033[0m %s\n" "tomp3 <file>"                "Convert audio/video to 320kbps MP3 (48kHz)"
 
     printf "\n\033[33m[ 🧠 NEURAL NETWORKS (NVIDIA CUDA) ]\033[0m\n"
     printf "  \033[32m%-28s\033[0m %s\n" "splitaudio <file>"           "Separate stems via Demucs AI on CUDA"
@@ -383,11 +384,11 @@ yt() {
 tomov() {
     if [[ -z "$1" || "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
         printf "\033[34m[ 🎞️ TOMOV USAGE ]\033[0m\n"
-        printf "  \033[32mtomov <file> [lb|sq|hq]\033[0m — Transcode to DaVinci MOV + Studio PCM 24-bit Audio (default: sq)\n"
+        printf "  \033[32mtomov <file> [lb|sq|hq]\033[0m — Transcode to DaVinci MOV + Multi-Track PCM 24-bit Audio (default: sq)\n"
         printf "    \033[33mlb\033[0m — Low Bandwidth (smallest file size for long screen recordings)\n"
         printf "    \033[33msq\033[0m — Standard Quality (balanced size & crisp quality, default)\n"
         printf "    \033[33mhq\033[0m — High Quality 8-bit\n"
-        printf "\033[33m[ 💡 EXAMPLE ] tomov recording.mp4 lb\033[0m\n"
+        printf "\033[33m[ 💡 EXAMPLE ] tomov recording.mkv lb\033[0m\n"
         return 0
     fi
     if [[ ! -f "$1" ]]; then
@@ -405,9 +406,9 @@ tomov() {
     esac
 
     local start_time=$(date +%s)
-    printf "\033[34m[ 🚀 PROCESS ] Transcoding '%s' to DNxHR (%s) + PCM 24-bit 48kHz (CUDA decode)...\033[0m\n" "$1" "$profile"
+    printf "\033[34m[ 🚀 PROCESS ] Transcoding '%s' to DNxHR (%s) + All Audio Tracks PCM 24-bit 48kHz (CUDA)...\033[0m\n" "$1" "$profile"
 
-    if ffmpeg -hwaccel cuda -i "$1" -c:v dnxhd -profile:v "$profile" -pix_fmt yuv422p -c:a pcm_s24le -ar 48000 "${1%.*}.mov"; then
+    if ffmpeg -hwaccel cuda -i "$1" -map 0 -c:v dnxhd -profile:v "$profile" -pix_fmt yuv422p -c:a pcm_s24le -ar 48000 "${1%.*}.mov"; then
         local end_time=$(date +%s)
         printf "\033[32m[ 🎉 DONE ] Successfully encoded in %s seconds!\033[0m\n" "$((end_time - start_time))"
     else
@@ -475,6 +476,26 @@ towav() {
     printf "\033[34m[ 🚀 PROCESS ] Converting audio to studio WAV 24-bit PCM 48kHz...\033[0m\n"
     if ffmpeg -i "$1" -ar 48000 -c:a pcm_s24le "${1%.*}.wav"; then
         printf "\033[32m[ 🎉 DONE ] Studio 24-bit WAV saved successfully!\033[0m\n"
+    else
+        printf "\033[31m[ ❌ FAILED ] Audio conversion failed!\033[0m\n"
+        return 1
+    fi
+}
+
+tomp3() {
+    if [[ -z "$1" || "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
+        printf "\033[34m[ 🎧 TOMP3 USAGE ]\033[0m\n"
+        printf "  \033[32mtomp3 <file>\033[0m — Convert any audio/video file to maximum quality 320kbps MP3\n"
+        printf "\033[33m[ 💡 EXAMPLE ] tomp3 master.wav\033[0m\n"
+        return 0
+    fi
+    if [[ ! -f "$1" ]]; then
+        printf "\033[31m[ ❌ ERROR ] File '%s' not found!\033[0m\n" "$1"
+        return 1
+    fi
+    printf "\033[34m[ 🚀 PROCESS ] Converting audio to high-quality 320kbps MP3 (48kHz)...\033[0m\n"
+    if ffmpeg -i "$1" -vn -ar 48000 -c:a libmp3lame -b:a 320k "${1%.*}.mp3"; then
+        printf "\033[32m[ 🎉 DONE ] 320kbps MP3 saved successfully!\033[0m\n"
     else
         printf "\033[31m[ ❌ FAILED ] Audio conversion failed!\033[0m\n"
         return 1
