@@ -11,11 +11,11 @@ export ZSH="$HOME/.oh-my-zsh"
 
 # Hardware Acceleration & NVIDIA CUDA
 export LIBVA_DRIVER_NAME=nvidia
-export PATH="/usr/local/cuda-13.4/bin${PATH:+:${PATH}}"
-export LD_LIBRARY_PATH="/usr/local/cuda-13.4/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
+export PATH="/usr/local/cuda-13.5/bin${PATH:+:${PATH}}"
+export LD_LIBRARY_PATH="/usr/local/cuda-13.5/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
 
 # Java & Build Tools
-export GRADLE_HOME="/opt/gradle/gradle-9.9.1"
+export GRADLE_HOME="/opt/gradle/gradle-9.9.4"
 export JAVA_HOME="/usr/lib64/jvm/java-25-openjdk-25"
 export PATH="$JAVA_HOME/bin:$GRADLE_HOME/bin:$PATH"
 
@@ -138,7 +138,7 @@ opshelp() {
 
 syshelp() {
     printf "\033[36m╔══════════════════════════════════════════════════════════════════╗\033[0m\n"
-    printf "\033[36m║              🐧 OPENSUSE LEAP & SYSTEM CHEATSHEET                ║\033[0m\n"
+    printf "\033[36m║              🐧 OPENSUSE TUMBLEWEED & SYSTEM CHEATSHEET          ║\033[0m\n"
     printf "\033[36m╚══════════════════════════════════════════════════════════════════╝\033[0m\n"
 
     printf "\n\033[33m[ 📦 ZYPPER PACKAGE MANAGER ]\033[0m\n"
@@ -149,7 +149,7 @@ syshelp() {
     printf "  \033[32m%-28s\033[0m %s\n" "zinfo <pkg>"                 "Show detailed package info, version & repo"
 
     printf "\n\033[33m[ 🔄 UPDATES & MAINTENANCE ]\033[0m\n"
-    printf "  \033[32m%-28s\033[0m %s\n" "update-all"                  "Upgrade Zypper, OPI codecs, Pipx, Flatpak & reboot"
+    printf "  \033[32m%-28s\033[0m %s\n" "update-all"                  "Upgrade Zypper, OPI codecs, Flatpak & reboot"
     printf "  \033[32m%-28s\033[0m %s\n" "clearpip"                    "Purge pip cache & report freed disk space"
     printf "  \033[32m%-28s\033[0m %s\n" "changeconfzsh"               "Run Powerlevel10k configuration wizard"
 
@@ -279,12 +279,12 @@ zinfo() {
 update-all() {
     if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
         printf "\033[34m[ 🔄 UPDATE-ALL USAGE ]\033[0m\n"
-        printf "  \033[32mupdate-all\033[0m — Sync & upgrade openSUSE Zypper, OPI codecs, Pipx, Flatpak & check reboot status\n"
+        printf "  \033[32mupdate-all\033[0m — Sync & upgrade openSUSE Zypper, OPI codecs, Flatpak & check reboot status\n"
         return 0
     fi
 
-    printf "\033[34m=== 1. Upgrading openSUSE Leap Repos & Core System ===\033[0m\n"
-    sudo zypper ref && sudo zypper up
+    printf "\033[34m=== 1. Upgrading openSUSE Tumbleweed Repos & Core System ===\033[0m\n"
+    sudo zypper ref && sudo zypper dup
 
     printf "\033[34m=== 2. Syncing Multimedia Codecs via OPI (Packman) ===\033[0m\n"
     if command -v opi &>/dev/null; then
@@ -293,19 +293,12 @@ update-all() {
         printf "\033[33m[ 💡 INFO ] 'opi' not installed, skipping Packman codecs check.\033[0m\n"
     fi
 
-    printf "\033[34m=== 3. Upgrading Isolated Pipx Applications ===\033[0m\n"
-    if command -v pipx &>/dev/null; then
-        pipx upgrade-all
-    else
-        printf "\033[33m[ 💡 INFO ] 'pipx' not installed, skipping Python CLI tools.\033[0m\n"
-    fi
-
-    printf "\033[34m=== 4. Upgrading Isolated Flatpak Applications ===\033[0m\n"
+    printf "\033[34m=== 3. Upgrading Isolated Flatpak Applications ===\033[0m\n"
     if command -v flatpak &>/dev/null; then
         flatpak update
     fi
 
-    printf "\033[34m=== 5. Checking Reboot Requirement ===\033[0m\n"
+    printf "\033[34m=== 4. Checking Reboot Requirement ===\033[0m\n"
     sudo zypper needs-rebooting
     local reboot_status=$?
 
@@ -589,7 +582,7 @@ createsub() {
     export LD_LIBRARY_PATH="$SITE_PACKAGES/nvidia/cublas/lib:$SITE_PACKAGES/nvidia/cudnn/lib:$LD_LIBRARY_PATH"
 
     python3 transcribe.py "$TARGET_FILE" && \
-    printf "\033[32m[ ✅ SUCCESS ] Transcription finished! Context restored to host openSUSE Leap.\033[0m\n"
+    printf "\033[32m[ ✅ SUCCESS ] Transcription finished! Context restored to host openSUSE Tumbleweed.\033[0m\n"
 }
 
 # ==============================================================================
