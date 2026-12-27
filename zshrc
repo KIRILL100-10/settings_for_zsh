@@ -19,9 +19,6 @@ export GRADLE_HOME="/opt/gradle/gradle-9.9.4"
 export JAVA_HOME="/usr/lib64/jvm/java-25-openjdk-25"
 export PATH="$JAVA_HOME/bin:$GRADLE_HOME/bin:$PATH"
 
-# Android SDK & .NET
-export ANDROID_HOME="$HOME/Android/Sdk"
-export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
 export DOTNET_CLI_TELEMETRY_OPTOUT=1
 
 # Oh My Zsh & Theme
@@ -1488,6 +1485,22 @@ runsh() {
         printf "\033[31m[ ❌ ERROR ] Shell target not found! Provide a script path (e.g., runsh setup.sh) or create script.sh\033[0m\n"
         return 1
     fi
+}
+
+uebuild() {
+    local uproject=$(find . -maxdepth 1 -name "*.uproject" -print -quit)
+    if [[ -z "$uproject" ]]; then
+        echo "❌ Файл .uproject в текущей папке не найден!"
+        return 1
+    fi
+
+    local proj_name="${${uproject:t}:r}"
+    local proj_path="$(realpath "$uproject")"
+    local config="${1:-Development}"
+
+    echo "🔨 Собираем ${proj_name}Editor (Linux ${config})..."
+    TERM=vt100 "$HOME/Engines/UE_4.27/Engine/Build/BatchFiles/Linux/Build.sh" \
+        "${proj_name}Editor" Linux "$config" "$proj_path" -waitmutex
 }
 
 # ==============================================================================
