@@ -19,12 +19,6 @@ export GRADLE_HOME="/opt/gradle/gradle-9.9.4"
 export JAVA_HOME="/usr/lib64/jvm/java-25-openjdk-25"
 export PATH="$JAVA_HOME/bin:$GRADLE_HOME/bin:$PATH"
 
-# Android SDK & NDK (Unreal Engine 4.27)
-export ANDROID_HOME="$HOME/Android/Sdk"
-export NDKROOT="$ANDROID_HOME/ndk/21.4.7075529"
-export NDK_ROOT="$NDKROOT"
-export PATH="$PATH:$ANDROID_HOME/platform-tools:$ANDROID_HOME/build-tools/28.0.3:$ANDROID_HOME/cmdline-tools/8.0/bin"
-
 export DOTNET_CLI_TELEMETRY_OPTOUT=1
 
 # Oh My Zsh & Theme
