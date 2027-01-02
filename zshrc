@@ -16,10 +16,16 @@ export LD_LIBRARY_PATH="/usr/local/cuda-13.5/lib64${LD_LIBRARY_PATH:+:${LD_LIBRA
 
 # Java & Build Tools
 export GRADLE_HOME="/opt/gradle/gradle-9.9.4"
-export JAVA_HOME="/usr/lib64/jvm/java-25-openjdk-25"
+export JAVA_HOME="/usr/lib64/jvm/java-11-openjdk"
 export PATH="$JAVA_HOME/bin:$GRADLE_HOME/bin:$PATH"
 
 export DOTNET_CLI_TELEMETRY_OPTOUT=1
+
+# Android
+export ANDROID_HOME="/home/kirill/Android/Sdk"
+export NDKROOT="/home/kirill/Android/Sdk/ndk/21.4.7075529"
+export NDK_ROOT="/home/kirill/Android/Sdk/ndk/21.4.7075529"
+export PATH="$PATH:/home/kirill/Android/Sdk/platform-tools:/home/kirill/Android/Sdk/build-tools/29.0.2:/home/kirill/Android/Sdk/cmdline-tools/8.0/bin"
 
 # Oh My Zsh & Theme
 ZSH_THEME="powerlevel10k/powerlevel10k"
@@ -1962,3 +1968,4 @@ _api_comp() {
     _describe 'http method' methods
 }
 compdef _api_comp api
+
